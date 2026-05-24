@@ -82,9 +82,9 @@ const Portfolio = () => {
   const skills = {
     languages: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'PHP', 'C#', 'Java', 'C'],
     frontend: ['React', 'Angular', 'Next.js', 'Vite', 'Ionic', 'Redux', 'HTML5', 'CSS3', 'SCSS'],
-    backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase', 'Tadabase'],
+    backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase'],
     cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure', 'AWS CodeBuild'],
-    aiTools: ['ChatGPT', 'ChatGPT API', 'Claude', 'GitHub Copilot', 'Cursor', 'Gemini', 'n8n', 'Make', 'Midjourney']
+    aiTools: ['ChatGPT', 'Claude', 'GitHub Copilot', 'Cursor', 'n8n', 'Make', 'Tadabase Codebuilder']
   };
 
   const experiences = [
@@ -440,7 +440,7 @@ const Portfolio = () => {
               </div>
             </div>
             <div className="bg-gradient-to-br from-pink-600/10 to-purple-600/10 p-6 rounded-xl border border-pink-500/20 md:col-span-2 lg:col-span-4">
-              <h3 className="text-xl font-semibold mb-4 text-pink-400">AI Tools & Platforms</h3>
+              <h3 className="text-xl font-semibold mb-4 text-pink-400">AI & Low-Code Tools</h3>
               <div className="flex flex-wrap gap-2">
                 {skills.aiTools.map((skill, index) => (
                   <span key={index} className="bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full text-sm">
