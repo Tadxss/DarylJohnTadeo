@@ -169,6 +169,14 @@ const Portfolio = () => {
       codeLink: 'https://github.com/Tadxss/PasswordGeneratorPro'
     },
     {
+      title: 'PDF ↔ Base64 Converter',
+      tech: ['React 19', 'Vite', 'Tailwind CSS', 'File API'],
+      description: 'A free, 100% client-side PDF ↔ Base64 converter. Upload a PDF to get its Base64 string, or paste Base64 to download the PDF — your files never leave your device.',
+      features: ['PDF → Base64 encoding', 'Base64 → PDF download', '100% private & local', 'Drag & drop support'],
+      demoLink: 'https://pdftobase64.netlify.app/',
+      codeLink: 'https://github.com/Tadxss/PdfToBase64'
+    },
+    {
       title: 'More Projects Coming Soon',
       tech: ['React', 'Angular', 'TypeScript', 'Low Code', 'Node.js'],
       description: 'Currently working on additional demo projects to showcase different aspects of full-stack development and modern web technologies.',
