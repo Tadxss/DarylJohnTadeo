@@ -161,6 +161,14 @@ const Portfolio = () => {
       codeLink: 'https://github.com/Tadxss/KeyboardTesterPro'
     },
     {
+      title: 'Password Generator Pro',
+      tech: ['React 19', 'Vite', 'Tailwind CSS', 'Web Crypto API'],
+      description: 'A cryptographically secure password generator with customizable length, character types, bulk generation, and password history — 100% client-side.',
+      features: ['Crypto-secure generation', 'Bulk generate up to 50', 'Strength & entropy meter', 'Password history'],
+      demoLink: 'https://dt-passwordgeneratorpro.netlify.app/',
+      codeLink: 'https://github.com/Tadxss/PasswordGeneratorPro'
+    },
+    {
       title: 'More Projects Coming Soon',
       tech: ['React', 'Angular', 'TypeScript', 'Low Code', 'Node.js'],
       description: 'Currently working on additional demo projects to showcase different aspects of full-stack development and modern web technologies.',
