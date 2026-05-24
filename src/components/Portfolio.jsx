@@ -82,8 +82,9 @@ const Portfolio = () => {
   const skills = {
     languages: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'PHP', 'C#', 'Java', 'C'],
     frontend: ['React', 'Angular', 'Next.js', 'Vite', 'Ionic', 'Redux', 'HTML5', 'CSS3', 'SCSS'],
-    backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase'],
-    cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure']
+    backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase', 'Tadabase'],
+    cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure', 'AWS CodeBuild'],
+    aiTools: ['ChatGPT', 'ChatGPT API', 'Claude', 'GitHub Copilot', 'Cursor', 'Gemini', 'n8n', 'Make', 'Midjourney']
   };
 
   const experiences = [
@@ -231,10 +232,11 @@ const Portfolio = () => {
               Daryl John Tadeo
             </h1>
             <h2 className="text-xl md:text-2xl text-gray-300 mb-8">
-              Full Stack Developer | Creating Scalable AI-Powered Automations with n8n, AI Agents & LLMs
+              Full Stack Developer · Team Lead | Turning Ideas into Scalable Products
             </h2>
             <p className="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
-3+ years of remote experience building scalable web applications with React, Angular, Node.js, and AWS. Now expanding into AI automation—using LLMs, AI agents, and tools like n8n, Make, and LangChain to streamline business workflows. Focused on delivering smart, end-to-end solutions that drive real impact.            </p>
+              4+ years of remote experience building and leading scalable web applications with React, Angular, Node.js, and AWS. Currently driving architecture decisions, code quality, and cloud infrastructure for a remote development team. Focused on delivering clean, performant, end-to-end solutions that drive real impact.
+            </p>
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -286,17 +288,17 @@ const Portfolio = () => {
             <div>
               <h3 className="text-2xl font-semibold mb-4 text-white">Professional Background</h3>
               <p className="text-lg text-gray-300 mb-6 leading-relaxed">
-                I'm a Full Stack Developer with 3+ years of remote experience building scalable web apps. I specialize in modern JavaScript frameworks, cloud architecture, and seamless user experiences.
+                I'm a Full Stack Developer with 4+ years of remote experience building scalable web apps. I specialize in modern JavaScript frameworks, cloud architecture, and seamless user experiences.
               </p>
               <p className="text-lg text-gray-300 mb-6 leading-relaxed">
-                Lately, I’ve been diving into AI automation—using LLMs, AI agents, and tools like n8n, Make, LangChain, and vector databases to create smart, efficient workflows.
+                Currently serving as a Software Development Team Lead, I oversee architecture decisions, conduct code reviews, and manage cloud infrastructure — ensuring the team delivers high-quality software on time.
               </p>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed">
                 I hold a Bachelor's in Information Technology from Gordon College (Cum Laude) and have built everything from serverless apps to complex e-commerce platforms.
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">3+</div>
+                  <div className="text-3xl font-bold text-purple-400 mb-2">4+</div>
                   <div className="text-gray-400">Years Experience</div>
                 </div>
                 <div className="text-center">
@@ -346,10 +348,10 @@ const Portfolio = () => {
               </p>
             </div>
             <div className="bg-gradient-to-br from-pink-600/20 to-red-600/20 p-6 rounded-xl border border-pink-500/20">
-              <Zap className="w-12 h-12 text-pink-400 mb-4" /> {/* Replace icon if desired */}
-              <h3 className="font-semibold mb-2">AI Automation</h3>
+              <Zap className="w-12 h-12 text-pink-400 mb-4" />
+              <h3 className="font-semibold mb-2">AI-Assisted Development</h3>
               <p className="text-sm text-gray-400">
-                LLMs, AI agents, n8n, Make, LangChain, vector databases & intelligent workflow automation
+                Proficient with ChatGPT, Claude, GitHub Copilot, Cursor, and n8n — using AI as a tool to ship faster and smarter
               </p>
             </div>
           </div>
@@ -432,6 +434,16 @@ const Portfolio = () => {
               <div className="flex flex-wrap gap-2">
                 {skills.cloud.map((skill, index) => (
                   <span key={index} className="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="bg-gradient-to-br from-pink-600/10 to-purple-600/10 p-6 rounded-xl border border-pink-500/20 md:col-span-2 lg:col-span-4">
+              <h3 className="text-xl font-semibold mb-4 text-pink-400">AI Tools & Platforms</h3>
+              <div className="flex flex-wrap gap-2">
+                {skills.aiTools.map((skill, index) => (
+                  <span key={index} className="bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full text-sm">
                     {skill}
                   </span>
                 ))}
