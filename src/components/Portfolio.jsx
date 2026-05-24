@@ -271,10 +271,6 @@ const Portfolio = () => {
               <Award size={20} />
               View Resume
             </a>
-            <a href="mailto:daryltadss.workemail@gmail.com" className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
-              <Mail size={20} />
-              Get In Touch
-            </a>
             <a href="https://github.com/Tadxss" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
               <Github size={20} />
               GitHub
