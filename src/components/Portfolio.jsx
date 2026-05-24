@@ -67,13 +67,24 @@ const Portfolio = () => {
     e.preventDefault();
     setFormStatus('sending');
     try {
-      await fetch('/', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact', ...formData }).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '9d2f6699-80d4-4345-bbe9-b78ece5a9513',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Contact from ${formData.name}`,
+        }),
       });
-      setFormStatus('success');
-      setFormData({ name: '', email: '', message: '' });
+      const data = await res.json();
+      if (data.success) {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setFormStatus('error');
+      }
     } catch {
       setFormStatus('error');
     }
@@ -541,13 +552,9 @@ const Portfolio = () => {
                 </div>
               ) : (
                 <form
-                  name="contact"
-                  method="POST"
-                  data-netlify="true"
                   onSubmit={handleFormSubmit}
                   className="space-y-5"
                 >
-                  <input type="hidden" name="form-name" value="contact" />
                   <div>
                     <label htmlFor="name" className="block text-sm text-gray-400 mb-1">Your Name</label>
                     <input
@@ -681,6 +688,10 @@ const Portfolio = () => {
                 <span className="bg-pink-600 text-white px-3 py-1 rounded-full text-sm font-medium">JavaScript</span>
                 <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">Tailwind CSS</span>
                 <span className="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium">Lucide Icons</span>
+                <span className="bg-yellow-600 text-white px-3 py-1 rounded-full text-sm font-medium">Vite</span>
+                <span className="bg-teal-600 text-white px-3 py-1 rounded-full text-sm font-medium">Netlify</span>
+                <span className="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">Web3Forms</span>
+                <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">Google Analytics</span>
               </div>
             </div>
             
