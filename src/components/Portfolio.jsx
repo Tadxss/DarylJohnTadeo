@@ -56,6 +56,29 @@ const Portfolio = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
+
+  const handleFormChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setFormStatus('sending');
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', ...formData }).toString(),
+      });
+      setFormStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setFormStatus('error');
+    }
+  };
+
   const skills = {
     languages: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'PHP', 'C#', 'Java', 'C'],
     frontend: ['React', 'Angular', 'Next.js', 'Vite', 'Ionic', 'Redux', 'HTML5', 'CSS3', 'SCSS'],
@@ -64,6 +87,22 @@ const Portfolio = () => {
   };
 
   const experiences = [
+    {
+      title: 'Software Development Team Lead',
+      company: 'Instamo',
+      period: 'Jan 2025 - Present',
+      type: 'Remote',
+      highlights: [
+        'Led frontend development using React and Next.js for scalable user interfaces',
+        'Built and maintained serverless backends with Node.js and AWS Lambda',
+        'Facilitated team scrums, sprint planning, and weekly engineering syncs',
+        'Conducted code reviews to maintain code quality and best practices',
+        'Managed AWS EC2 instances and PM2 process management for servers and services',
+        'Administered Supabase infrastructure including databases and auth configurations',
+        'Authored Playwright end-to-end test scripts for automated QA coverage',
+        'Built and maintained auto-deployment pipelines using AWS CodeBuild'
+      ]
+    },
     {
       title: 'Jr. Software Developer',
       company: 'Meet Parker (Twenty7tec)',
@@ -339,8 +378,8 @@ const Portfolio = () => {
                 </div>
                 <ul className="space-y-2" role="list">
                   {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="text-gray-300 flex items-start">
-                      <span className="text-purple-400 mr-3 mt-1 flex-shrink-0">•</span>
+                    <li key={i} className="text-gray-300 flex items-center">
+                      <span className="text-purple-400 mr-3 flex-shrink-0 leading-7">•</span>
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -464,31 +503,143 @@ const Portfolio = () => {
 
       {/* Contact Section */}
       <section id="contact" className="py-20 bg-slate-800/50">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-8 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-4 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
             Let's Work Together
           </h2>
-          <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-            I'm always interested in new opportunities and exciting projects. 
-            Let's discuss how we can bring your ideas to life.
+          <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+            I'm always interested in new opportunities and exciting projects. Drop me a message and I'll get back to you.
           </p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <a href="mailto:daryltadss.workemail@gmail.com" className="flex items-center gap-3 bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-full transition-all duration-300 hover:scale-105">
-              <Mail size={20} />
-              daryltadss.workemail@gmail.com
-            </a>
-            <a href="tel:09955079004" className="flex items-center gap-3 bg-green-600 hover:bg-green-700 px-8 py-4 rounded-full transition-all duration-300 hover:scale-105">
-              <Phone size={20} />
-              09955079004
-            </a>
-          </div>
-          <div className="flex justify-center gap-6 mt-8">
-            <a href="https://github.com/Tadxss" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-3 rounded-full hover:bg-slate-700">
-              <Github size={24} />
-            </a>
-            <a href="https://www.linkedin.com/in/daryljohntadeo/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors p-3 rounded-full hover:bg-slate-700">
-              <Linkedin size={24} />
-            </a>
+
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+            {/* Contact Form */}
+            <div className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-8">
+              <h3 className="text-xl font-semibold text-white mb-6">Send a Message</h3>
+              {formStatus === 'success' ? (
+                <div className="text-center py-10">
+                  <div className="text-5xl mb-4">🎉</div>
+                  <p className="text-green-400 text-lg font-semibold mb-2">Message sent!</p>
+                  <p className="text-gray-400 text-sm">Thanks for reaching out. I'll get back to you soon.</p>
+                  <button
+                    onClick={() => setFormStatus('idle')}
+                    className="mt-6 text-purple-400 hover:text-purple-300 text-sm underline"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form
+                  name="contact"
+                  method="POST"
+                  data-netlify="true"
+                  onSubmit={handleFormSubmit}
+                  className="space-y-5"
+                >
+                  <input type="hidden" name="form-name" value="contact" />
+                  <div>
+                    <label htmlFor="name" className="block text-sm text-gray-400 mb-1">Your Name</label>
+                    <input
+                      id="name"
+                      type="text"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleFormChange}
+                      placeholder="Juan dela Cruz"
+                      className="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm text-gray-400 mb-1">Your Email</label>
+                    <input
+                      id="email"
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleFormChange}
+                      placeholder="juan@email.com"
+                      className="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="block text-sm text-gray-400 mb-1">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={5}
+                      value={formData.message}
+                      onChange={handleFormChange}
+                      placeholder="Hi Daryl, I'd like to discuss..."
+                      className="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-colors resize-none"
+                    />
+                  </div>
+                  {formStatus === 'error' && (
+                    <p className="text-red-400 text-sm">Something went wrong. Try emailing me directly instead.</p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={formStatus === 'sending'}
+                    className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-all duration-300 hover:scale-105"
+                  >
+                    {formStatus === 'sending' ? 'Sending...' : 'Send Message'}
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Contact Info */}
+            <div className="flex flex-col gap-8">
+              <div>
+                <h3 className="text-xl font-semibold text-white mb-6">Or reach me directly</h3>
+                <div className="flex flex-col gap-4">
+                  <a href="mailto:daryltadss.workemail@gmail.com" className="flex items-center gap-4 bg-slate-900/60 border border-slate-700/50 rounded-xl px-6 py-4 hover:border-purple-500/50 transition-all duration-300 group">
+                    <div className="bg-purple-600/20 p-3 rounded-lg group-hover:bg-purple-600/30 transition-colors">
+                      <Mail size={20} className="text-purple-400" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500 mb-0.5">Email</p>
+                      <p className="text-gray-200 text-sm">daryltadss.workemail@gmail.com</p>
+                    </div>
+                  </a>
+                  <a href="tel:09955079004" className="flex items-center gap-4 bg-slate-900/60 border border-slate-700/50 rounded-xl px-6 py-4 hover:border-purple-500/50 transition-all duration-300 group">
+                    <div className="bg-green-600/20 p-3 rounded-lg group-hover:bg-green-600/30 transition-colors">
+                      <Phone size={20} className="text-green-400" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500 mb-0.5">Phone</p>
+                      <p className="text-gray-200 text-sm">09955079004</p>
+                    </div>
+                  </a>
+                  <a href="https://www.linkedin.com/in/daryljohntadeo/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 bg-slate-900/60 border border-slate-700/50 rounded-xl px-6 py-4 hover:border-purple-500/50 transition-all duration-300 group">
+                    <div className="bg-blue-600/20 p-3 rounded-lg group-hover:bg-blue-600/30 transition-colors">
+                      <Linkedin size={20} className="text-blue-400" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500 mb-0.5">LinkedIn</p>
+                      <p className="text-gray-200 text-sm">/in/daryljohntadeo</p>
+                    </div>
+                  </a>
+                  <a href="https://github.com/Tadxss" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 bg-slate-900/60 border border-slate-700/50 rounded-xl px-6 py-4 hover:border-purple-500/50 transition-all duration-300 group">
+                    <div className="bg-slate-600/40 p-3 rounded-lg group-hover:bg-slate-600/60 transition-colors">
+                      <Github size={20} className="text-gray-300" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs text-gray-500 mb-0.5">GitHub</p>
+                      <p className="text-gray-200 text-sm">github.com/Tadxss</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div className="bg-slate-900/60 border border-slate-700/50 rounded-xl px-6 py-5">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                  <span className="text-green-400 text-sm font-medium">Available for remote work</span>
+                </div>
+                <p className="text-gray-500 text-xs">Typically responds within 24 hours</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
