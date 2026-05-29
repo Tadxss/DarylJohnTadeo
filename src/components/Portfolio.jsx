@@ -177,6 +177,21 @@ const Portfolio = () => {
       codeLink: 'https://github.com/Tadxss/PdfToBase64'
     },
     {
+      title: 'CaseWatch',
+      tech: ['Next.js', 'Supabase', 'Playwright', 'PWA Push API'],
+      description: 'A client portal for law firms — currently in planning. Firms onboard clients and cases; clients log in to track hearings, read court decisions, and submit requests — all in one place with in-app push notifications.',
+      features: [
+        'Law firm dashboard — manage clients & cases',
+        'Client portal — hearings, decisions, requests',
+        'In-app push notifications (PWA, no SMS costs)',
+        'Automated e-court status scraping (roadmap)',
+      ],
+      demoLink: '#',
+      codeLink: '#',
+      landingLink: 'https://dt-casewatch.netlify.app',
+      isConcept: true
+    },
+    {
       title: 'More Projects Coming Soon',
       tech: ['React', 'Angular', 'TypeScript', 'Low Code', 'Node.js'],
       description: 'Currently working on additional demo projects to showcase different aspects of full-stack development and modern web technologies.',
@@ -492,9 +507,14 @@ const Portfolio = () => {
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
             {projects.map((project, index) => (
-              <article key={index} className={`bg-slate-800/50 rounded-xl p-6 border border-slate-700/50 hover:border-purple-500/50 transition-all duration-300 hover:transform hover:scale-105 ${project.isComingSoon ? 'opacity-75' : ''}`}>
-                <header>
-                  <h3 className="text-xl font-bold mb-4 text-purple-400">{project.title}</h3>
+              <article key={index} className={`bg-slate-800/50 rounded-xl p-6 border transition-all duration-300 hover:transform hover:scale-105 ${project.isConcept ? 'border-amber-500/40 hover:border-amber-400/70' : 'border-slate-700/50 hover:border-purple-500/50'} ${project.isComingSoon ? 'opacity-75' : ''}`}>
+                <header className="flex items-start justify-between mb-4">
+                  <h3 className="text-xl font-bold text-purple-400">{project.title}</h3>
+                  {project.isConcept && (
+                    <span className="ml-3 flex-shrink-0 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-1 rounded-full">
+                      💡 Concept
+                    </span>
+                  )}
                 </header>
                 <p className="text-gray-300 mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4" role="list" aria-label="Technologies used">
@@ -514,24 +534,29 @@ const Portfolio = () => {
                 </ul>
                 <footer className="flex justify-between items-center">
                   <a 
-                    href={project.demoLink} 
+                    href={project.landingLink || project.demoLink} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-2 transition-colors ${project.isComingSoon ? 'text-gray-500 cursor-not-allowed' : 'text-purple-400 hover:text-purple-300'}`}
-                    aria-label={`View live demo of ${project.title}`}
+                    className={`flex items-center gap-2 transition-colors ${
+                      project.isComingSoon ? 'text-gray-500 cursor-not-allowed pointer-events-none'
+                      : project.landingLink ? 'text-amber-400 hover:text-amber-300'
+                      : project.isConcept ? 'text-gray-500 cursor-not-allowed pointer-events-none'
+                      : 'text-purple-400 hover:text-purple-300'
+                    }`}
+                    aria-label={`View landing page of ${project.title}`}
                   >
                     <ExternalLink size={16} aria-hidden="true" />
-                    {project.isComingSoon ? 'Coming Soon' : 'Live Demo'}
+                    {project.isComingSoon ? 'Coming Soon' : project.landingLink ? 'Landing Page' : project.isConcept ? 'In Planning' : 'Live Demo'}
                   </a>
                   <a 
                     href={project.codeLink} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-2 transition-colors ${project.isComingSoon ? 'text-gray-500 cursor-not-allowed' : 'text-gray-400 hover:text-gray-300'}`}
+                    className={`flex items-center gap-2 transition-colors ${project.isComingSoon || project.isConcept ? 'text-gray-500 cursor-not-allowed pointer-events-none' : 'text-gray-400 hover:text-gray-300'}`}
                     aria-label={`View source code of ${project.title}`}
                   >
                     <Github size={16} aria-hidden="true" />
-                    {project.isComingSoon ? 'In Progress' : 'Code'}
+                    {project.isComingSoon ? 'In Progress' : project.isConcept ? 'Pre-seed' : 'Code'}
                   </a>
                 </footer>
               </article>
