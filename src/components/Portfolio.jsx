@@ -157,7 +157,7 @@ const Portfolio = () => {
       tech: ['React 19', 'Vite', 'Tailwind CSS', 'Lucide React'],
       description: 'A free, browser-based keyboard tester with real-time key detection, cross-platform support, and comprehensive testing features — no install needed.',
       features: ['Real-time key visualization', 'Cross-platform support', 'Statistics tracking', 'Export test results'],
-      demoLink: 'https://keyboardtesterpro.netlify.app/',
+      demoLink: 'https://freekeyboardtester.netlify.app/',
       codeLink: 'https://github.com/Tadxss/KeyboardTesterPro'
     },
     {
@@ -165,7 +165,7 @@ const Portfolio = () => {
       tech: ['React 19', 'Vite', 'Tailwind CSS', 'Web Crypto API'],
       description: 'A free, cryptographically secure password generator with customizable length, character types, bulk generation, and password history — 100% client-side.',
       features: ['Crypto-secure generation', 'Bulk generate up to 50', 'Strength & entropy meter', 'Password history'],
-      demoLink: 'https://dt-passwordgeneratorpro.netlify.app/',
+      demoLink: 'https://freepasswordgenerat0r.netlify.app/',
       codeLink: 'https://github.com/Tadxss/PasswordGeneratorPro'
     },
     {
