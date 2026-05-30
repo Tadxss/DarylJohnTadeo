@@ -1,0 +1,243 @@
+# COPILOT.md — Daryl John Tadeo · Project Blueprint
+
+> Reference for GitHub Copilot (and future AI sessions) when making changes to the Portfolio or any sub-app.
+> Keep this file updated whenever a new project, link, or design decision is added.
+
+---
+
+## 1. Project Map
+
+| Project | Local Path | Netlify URL | GitHub |
+|---|---|---|---|
+| Portfolio | `C:\Users\Daryl\Desktop\DarylJohnTadeo` | https://daryltadeo.netlify.app/ | https://github.com/Tadxss/DarylJohnTadeo |
+| KeyboardTesterPro | `C:\Users\Daryl\Desktop\KeyboardTesterPro` | https://keyboardtesterpro.netlify.app/ | https://github.com/Tadxss/KeyboardTesterPro |
+| PasswordGeneratorPro | `C:\Users\Daryl\Desktop\PasswordGeneratorPro` | https://dt-passwordgeneratorpro.netlify.app/ | https://github.com/Tadxss/PasswordGeneratorPro |
+| PdfToBase64 | `C:\Users\Daryl\Desktop\PdfToBase64` | https://pdftobase64.netlify.app/ | https://github.com/Tadxss/PdfToBase64 |
+| CaseWatch Landing | `C:\Users\Daryl\Desktop\CaseWatchLandingPage` | https://dt-casewatch.netlify.app/ | _(no GitHub repo yet)_ |
+
+---
+
+## 2. Tech Stack (All Sub-Apps)
+
+- **Framework**: React 19 + Vite
+- **Styling**: Tailwind CSS 3.4
+- **Icons**: Lucide React
+- **Contact Form**: Web3Forms
+- **Hosting**: Netlify (auto-deploy from GitHub)
+- **Analytics**: Google Analytics 4
+
+---
+
+## 3. Shared Credentials & Keys
+
+| Service | Value |
+|---|---|
+| Web3Forms `access_key` | `9d2f6699-80d4-4345-bbe9-b78ece5a9513` |
+| Web3Forms email | `daryltadss.workemail@gmail.com` |
+| Google Analytics 4 ID | `G-P1898N6HT7` (shared across all projects) |
+| Portfolio canonical URL | `https://daryltadeo.netlify.app/` |
+| Upwork profile | `https://www.upwork.com/freelancers/~01f8efa6454f0250af` |
+| GitHub profile | `https://github.com/Tadxss` |
+| LinkedIn | `https://www.linkedin.com/in/daryljohntadeo/` |
+
+---
+
+## 4. Design System
+
+### Color Palette
+```
+Background:  bg-slate-900   (#0f172a)
+Cards:       bg-slate-800   (#1e293b)
+Header/Footer: bg-slate-950  (#020617)
+Accent (purple): text-purple-400 / border-purple-500 / bg-purple-600 hover:bg-purple-700
+Success:     text-emerald-400 / bg-emerald-500/20
+Error:       text-red-400
+Muted text:  text-slate-400
+Body text:   text-slate-300
+Headings:    text-white
+```
+
+### Typography
+- Labels: `text-sm font-medium text-slate-300`
+- Section headings: `text-3xl font-bold text-white`
+- Subtext / muted: `text-slate-400 text-sm`
+
+### Buttons
+- Primary (purple): `bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl px-6 py-2.5 transition-all`
+- Upwork: `bg-green-700 hover:bg-green-600`
+- GitHub: `bg-gray-700 hover:bg-gray-600`
+- LinkedIn: `bg-blue-600 hover:bg-blue-700`
+- Hero buttons shape: `rounded-full px-6 py-3 hover:scale-105 transition-all duration-300`
+
+### Form Inputs
+```
+bg-slate-900 border border-slate-600 rounded-xl px-4 py-2.5
+text-white placeholder-slate-500 text-sm
+focus:outline-none focus:border-purple-500 transition-colors
+```
+
+### Contact Modal Labels (standard pattern — all apps)
+```jsx
+<label className="block text-sm font-medium text-slate-300 mb-1.5">
+  <User className="w-3.5 h-3.5 inline mr-1.5" />Name
+</label>
+<label className="block text-sm font-medium text-slate-300 mb-1.5">
+  <Mail className="w-3.5 h-3.5 inline mr-1.5" />Email
+</label>
+<label className="block text-sm font-medium text-slate-300 mb-1.5">
+  <MessageSquare className="w-3.5 h-3.5 inline mr-1.5" />Message
+</label>
+```
+- Body wrapper must include `text-left` to prevent centering inheritance: `<div className="px-6 py-5 text-left">`
+
+---
+
+## 5. ContactModal Pattern (Sub-Apps)
+
+- **Title**: "Contact the Developer" (with `<Mail>` icon)
+- **Accent color**: Purple (`border-purple-500`, `bg-purple-600`)
+- **Subject line format**: `{App Name} — Message from ${formData.name}`
+  - KeyboardTesterPro: `Keyboard Tester Pro — Message from ${formData.name}`
+  - PasswordGeneratorPro: `Password Generator Pro — Message from ${formData.name}`
+  - PdfToBase64: `PDF to Base64 — Message from ${formData.name}`
+- **Keyboard guard** (required for KeyboardTesterPro — prevents key events while modal is open):
+  ```js
+  if (showContact) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  ```
+
+---
+
+## 6. Page Layout Pattern (Sub-Apps)
+
+```jsx
+// Root: flex column to pin footer
+<div className="min-h-screen bg-slate-900 text-white flex flex-col">
+  <header className="sticky top-0 z-50 bg-slate-950 border-b border-slate-800">...</header>
+  <main className="flex-1">...</main>
+  <footer className="bg-slate-950 border-t border-slate-800">...</footer>
+</div>
+```
+
+### Footer standard copy
+```jsx
+<p className="text-slate-500 text-xs mt-1">
+  Developed by{' '}
+  <a href="https://daryltadeo.netlify.app" target="_blank" rel="noopener noreferrer"
+     className="text-purple-400 hover:text-purple-300 transition-colors">
+    Daryl John Tadeo
+  </a>
+</p>
+```
+
+### Buy Me a Coffee copy (all apps)
+```
+"Found this useful? Support the work —"
+```
+Link: `https://www.buymeacoffee.com/daryljohnt`
+
+---
+
+## 7. SEO Checklist (Per Sub-App)
+
+Each sub-app `index.html` must have:
+- `<title>` — descriptive, keyword-rich
+- `<meta name="description">` — 150–160 chars
+- `<meta name="keywords">`
+- `<meta name="robots" content="index, follow">`
+- `<link rel="canonical" href="https://[app-url]/">`
+- Open Graph: `og:title`, `og:description`, `og:image`, `og:url`, `og:type`
+- Twitter Card: `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`
+- `<script async src="https://www.googletagmanager.com/gtag/js?id=G-P1898N6HT7">` (GA4)
+- JSON-LD `WebApplication` schema
+- `og:image` → `/og-image.png` (1200×630)
+
+### Sitemap & Robots
+- `public/sitemap.xml` — single `<url>` pointing to app root
+- `public/robots.txt` — `Allow: /` + `Sitemap:` pointing to sitemap
+- `netlify.toml` — required for SPA redirect + Search Console sitemap validation:
+  ```toml
+  [build]
+    command = "npm run build"
+    publish = "dist"
+
+  [[redirects]]
+    from = "/*"
+    to = "/index.html"
+    status = 200
+  ```
+
+---
+
+## 8. Portfolio — Projects Array
+
+Located in `src/components/Portfolio.jsx` → `const projects = [...]`
+
+Current entries (in order):
+1. **Keyboard Tester Pro** — `https://keyboardtesterpro.netlify.app/`
+2. **Password Generator Pro** — `https://dt-passwordgeneratorpro.netlify.app/`
+3. **PDF ↔ Base64 Converter** — `https://pdftobase64.netlify.app/`
+4. **CaseWatch** (`isConcept: true`) — `landingLink: 'https://dt-casewatch.netlify.app/'`, `demoLink: '#'`
+5. **More Projects Coming Soon** — placeholder
+
+### Adding a new project
+```js
+{
+  title: 'App Name',
+  tech: ['React 19', 'Vite', 'Tailwind CSS'],
+  description: 'One sentence description.',
+  features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'],
+  demoLink: 'https://[app].netlify.app/',
+  codeLink: 'https://github.com/Tadxss/[Repo]'
+}
+```
+Insert **before** the "More Projects Coming Soon" entry.
+
+---
+
+## 9. Portfolio — Hero Buttons
+
+```jsx
+// View Resume → Upwork → GitHub → LinkedIn
+<a href="[resume-url]">View Resume</a>
+<a href="https://www.upwork.com/freelancers/~01f8efa6454f0250af">Upwork</a>  // bg-green-700
+<a href="https://github.com/Tadxss">GitHub</a>                               // bg-gray-700
+<a href="https://www.linkedin.com/in/daryljohntadeo/">LinkedIn</a>           // bg-blue-600
+```
+No "Get In Touch" button in hero — contact is via the footer form.
+
+---
+
+## 10. Deployment Checklist
+
+When a sub-app is ready to ship:
+1. `git add . && git commit -m "feat: [description]" && git push` in the app folder
+2. Netlify auto-deploys from the connected GitHub repo
+3. Verify the Netlify build log — no errors
+4. Submit `https://[app-url]/sitemap.xml` in Google Search Console
+5. Update `Portfolio.jsx` projects array with live links
+6. Push Portfolio: `git add . && git commit -m "chore: add [app] to portfolio" && git push`
+
+---
+
+## 11. Known Gaps / Outstanding Tasks
+
+| Item | Status |
+|---|---|
+| `netlify.toml` missing for **CaseWatchLandingPage** | ⚠️ Needs to be created — SPA redirects will fail without it |
+| GitHub repo for **CaseWatch Landing** | ❌ Not created yet — push to GitHub to enable Netlify auto-deploy |
+| Search Console verification for **PdfToBase64** | ❌ Add Google verification meta tag to `index.html` once property set up |
+| Search Console for **KeyboardTesterPro** | ❌ Resubmit sitemap after `netlify.toml` push |
+| Search Console for **Portfolio** | ❌ Resubmit sitemap after `netlify.toml` push |
+| `og-image.png` assets | ❌ Physical image files need to be created and placed in each app's `public/` folder |
+
+---
+
+## 12. Node.js Compatibility Note
+
+**Current Node.js version: v20.11.0** — too old for `create-vite@9`.
+
+When creating a new sub-app, **do not** run `npm create vite@latest`.  
+Instead, manually scaffold: `package.json`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.jsx`, `src/App.jsx`.  
+Then run `npm install` to pull dependencies.
