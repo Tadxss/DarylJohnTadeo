@@ -153,17 +153,17 @@ const Portfolio = () => {
 
   const projects = [
     {
-      title: 'Keyboard Tester Pro',
-      tech: ['React 18', 'Vite', 'Tailwind CSS', 'Lucide React'],
-      description: 'A professional keyboard testing and analysis tool with real-time key detection, cross-platform support, and comprehensive testing features.',
+      title: 'Keyboard Tester',
+      tech: ['React 19', 'Vite', 'Tailwind CSS', 'Lucide React'],
+      description: 'A free, browser-based keyboard tester with real-time key detection, cross-platform support, and comprehensive testing features — no install needed.',
       features: ['Real-time key visualization', 'Cross-platform support', 'Statistics tracking', 'Export test results'],
       demoLink: 'https://keyboardtesterpro.netlify.app/',
       codeLink: 'https://github.com/Tadxss/KeyboardTesterPro'
     },
     {
-      title: 'Password Generator Pro',
+      title: 'Password Generator',
       tech: ['React 19', 'Vite', 'Tailwind CSS', 'Web Crypto API'],
-      description: 'A cryptographically secure password generator with customizable length, character types, bulk generation, and password history — 100% client-side.',
+      description: 'A free, cryptographically secure password generator with customizable length, character types, bulk generation, and password history — 100% client-side.',
       features: ['Crypto-secure generation', 'Bulk generate up to 50', 'Strength & entropy meter', 'Password history'],
       demoLink: 'https://dt-passwordgeneratorpro.netlify.app/',
       codeLink: 'https://github.com/Tadxss/PasswordGeneratorPro'
@@ -175,6 +175,19 @@ const Portfolio = () => {
       features: ['PDF → Base64 encoding', 'Base64 → PDF download', '100% private & local', 'Drag & drop support'],
       demoLink: 'https://pdftobase64.netlify.app/',
       codeLink: 'https://github.com/Tadxss/PdfToBase64'
+    },
+    {
+      title: 'JSON Formatter & Beautifier',
+      tech: ['React 19', 'Vite', 'Tailwind CSS', 'Web APIs'],
+      description: 'A free, 100% client-side JSON formatter and beautifier. Instantly beautify or minify JSON with adjustable indentation — your data never leaves your browser.',
+      features: [
+        'Beautify with 2/4 spaces or tab',
+        'Minify / compact JSON',
+        'Remove null & empty string values',
+        'One-click copy & download',
+      ],
+      demoLink: 'https://freejsonformatterbeautifier.netlify.app/',
+      codeLink: 'https://github.com/Tadxss/FreeJsonFormatterBeautifier'
     },
     {
       title: 'CaseWatch',
