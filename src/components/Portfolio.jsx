@@ -8,11 +8,11 @@ const Portfolio = () => {
     
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Experienced Full Stack Developer with 3+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.');
+      metaDescription.setAttribute('content', 'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Experienced Full Stack Developer with 3+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.';
+      meta.content = 'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
 
@@ -40,7 +40,7 @@ const Portfolio = () => {
     if (!ogDescription) {
       const ogDescMeta = document.createElement('meta');
       ogDescMeta.setAttribute('property', 'og:description');
-      ogDescMeta.content = 'Experienced Full Stack Developer with 3+ years in React, Angular, Node.js, and AWS. Available for remote opportunities.';
+      ogDescMeta.content = 'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS. Available for remote opportunities.';
       document.getElementsByTagName('head')[0].appendChild(ogDescMeta);
     }
   }, []);
@@ -228,7 +228,7 @@ const Portfolio = () => {
           "@type": "Person",
           "name": "Daryl John Tadeo",
           "jobTitle": "Full Stack Developer",
-          "description": "Experienced Full Stack Developer with 3+ years in React, Angular, Node.js, and AWS",
+          "description": "Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS",
           "url": window.location.href,
           "sameAs": [
             "https://github.com/Tadxss",
