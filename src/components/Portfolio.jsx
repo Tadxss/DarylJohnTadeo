@@ -95,24 +95,24 @@ const Portfolio = () => {
     frontend: ['React', 'Angular', 'Next.js', 'Vite', 'Ionic', 'Redux', 'HTML5', 'CSS3', 'SCSS'],
     backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase'],
     cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure', 'AWS CodeBuild'],
-    aiTools: ['ChatGPT', 'Claude', 'GitHub Copilot', 'Cursor', 'n8n', 'Make', 'Tadabase Codebuilder']
+    aiTools: ['ChatGPT', 'Claude', 'Claude Code', 'GitHub Copilot', 'Cursor', 'n8n', 'Make', 'Tadabase Codebuilder']
   };
 
   const experiences = [
     {
-      title: 'Software Development Team Lead',
+      title: 'Lead Software Engineer (Team Lead)',
       company: 'Instamo',
       period: 'Jan 2025 - Present',
       type: 'Remote',
       highlights: [
-        'Led frontend development using React and Next.js for scalable user interfaces',
-        'Built and maintained serverless backends with Node.js and AWS Lambda',
-        'Facilitated team scrums, sprint planning, and weekly engineering syncs',
-        'Conducted code reviews to maintain code quality and best practices',
-        'Managed AWS EC2 instances and PM2 process management for servers and services',
-        'Administered Supabase infrastructure including databases and auth configurations',
-        'Authored Playwright end-to-end test scripts for automated QA coverage',
-        'Built and maintained auto-deployment pipelines using AWS CodeBuild'
+        'Provided end-to-end technical leadership across the full development lifecycle—frontend, backend, and infrastructure—translating business priorities into engineering roadmaps and architectural decisions.',
+        'Directed frontend and backend development using React, Next.js, Node.js, and AWS Lambda, ensuring cohesive delivery across the stack.',
+        'Facilitated team scrums, sprint planning, and weekly engineering syncs to drive consistent execution and team alignment.',
+        'Conducted code reviews to maintain code quality and mentor engineers on best practices.',
+        'Managed AWS EC2 instances and PM2 process management for production servers and services.',
+        'Administered Supabase infrastructure, including databases and auth configurations.',
+        'Authored Playwright end-to-end test scripts, expanding automated QA coverage and reducing regression risk.',
+        'Built and maintained CI/CD auto-deployment pipelines using AWS CodeBuild.'
       ]
     },
     {
@@ -295,7 +295,7 @@ const Portfolio = () => {
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <a href="https://drive.google.com/file/d/1Xm_np7VYXoyk-Nou6wOVBxiEHagFamR9/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
+            <a href="https://drive.google.com/file/d/1G24aOlc4xcDbZescIHVHUluHSTuHLc7n/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
               <Award size={20} />
               View Resume
             </a>
