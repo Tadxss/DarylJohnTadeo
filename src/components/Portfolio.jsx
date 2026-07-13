@@ -295,7 +295,7 @@ const Portfolio = () => {
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <a href="https://drive.google.com/file/d/1G24aOlc4xcDbZescIHVHUluHSTuHLc7n/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
+            <a href="https://drive.google.com/file/d/1ndZq8pGPZgT5xOdXKjDX40_MQxsl6L8U/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full transition-all duration-300 hover:scale-105">
               <Award size={20} />
               View Resume
             </a>
