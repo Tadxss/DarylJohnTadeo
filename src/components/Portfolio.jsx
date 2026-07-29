@@ -153,6 +153,20 @@ const Portfolio = () => {
 
   const projects = [
     {
+      title: 'Votero',
+      tech: ['Next.js', 'Supabase', 'Tailwind CSS', 'Realtime', 'QR Codes'],
+      description: 'A QR-code-based group voting and polling app for live events, classrooms, and team decisions — create a lobby, share a QR code, and collect votes instantly with no app install required.',
+      features: [
+        'Create multi-question lobbies',
+        'QR code & link sharing',
+        'Anonymous or open voting modes',
+        'Live results and present mode',
+      ],
+      demoLink: 'https://votero-web.vercel.app/',
+      codeLink: 'https://github.com/Tadxss/votero',
+      isFeatured: true
+    },
+    {
       title: 'Keyboard Tester',
       tech: ['React 19', 'Vite', 'Tailwind CSS', 'Lucide React'],
       description: 'A free, browser-based keyboard tester with real-time key detection, cross-platform support, and comprehensive testing features — no install needed.',
@@ -189,6 +203,7 @@ const Portfolio = () => {
       demoLink: 'https://freejsonformatterbeautifier.netlify.app/',
       codeLink: 'https://github.com/Tadxss/FreeJsonFormatterBeautifier'
     },
+
     {
       title: 'CaseWatch',
       tech: ['Next.js', 'Supabase', 'Playwright', 'PWA Push API'],
@@ -520,14 +535,21 @@ const Portfolio = () => {
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
             {projects.map((project, index) => (
-              <article key={index} className={`bg-slate-800/50 rounded-xl p-6 border transition-all duration-300 hover:transform hover:scale-105 ${project.isConcept ? 'border-amber-500/40 hover:border-amber-400/70' : 'border-slate-700/50 hover:border-purple-500/50'} ${project.isComingSoon ? 'opacity-75' : ''}`}>
+              <article key={index} className={`rounded-xl p-6 border transition-all duration-300 hover:transform hover:scale-105 ${project.isFeatured ? 'bg-gradient-to-br from-emerald-500/15 via-slate-800/80 to-purple-500/15 border-emerald-400/50 shadow-xl shadow-emerald-500/15' : project.isConcept ? 'bg-slate-800/50 border-amber-500/40 hover:border-amber-400/70' : 'bg-slate-800/50 border-slate-700/50 hover:border-purple-500/50'} ${project.isComingSoon ? 'opacity-75' : ''}`}>
                 <header className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-purple-400">{project.title}</h3>
-                  {project.isConcept && (
-                    <span className="ml-3 flex-shrink-0 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-1 rounded-full">
-                      💡 Concept
-                    </span>
-                  )}
+                  <h3 className={`text-xl font-bold ${project.isFeatured ? 'text-emerald-300' : 'text-purple-400'}`}>{project.title}</h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.isFeatured && (
+                      <span className="ml-1 flex-shrink-0 text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-1 rounded-full">
+                        ✦ Live
+                      </span>
+                    )}
+                    {project.isConcept && (
+                      <span className="ml-1 flex-shrink-0 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-1 rounded-full">
+                        💡 Concept
+                      </span>
+                    )}
+                  </div>
                 </header>
                 <p className="text-gray-300 mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4" role="list" aria-label="Technologies used">
@@ -554,6 +576,7 @@ const Portfolio = () => {
                       project.isComingSoon ? 'text-gray-500 cursor-not-allowed pointer-events-none'
                       : project.landingLink ? 'text-amber-400 hover:text-amber-300'
                       : project.isConcept ? 'text-gray-500 cursor-not-allowed pointer-events-none'
+                      : project.isFeatured ? 'text-emerald-400 hover:text-emerald-300'
                       : 'text-purple-400 hover:text-purple-300'
                     }`}
                     aria-label={`View landing page of ${project.title}`}
