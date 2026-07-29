@@ -94,7 +94,7 @@ const Portfolio = () => {
     frontend: ['React', 'Angular', 'Next.js', 'Vite', 'Ionic', 'Redux', 'Zustand', 'TanStack Query', 'HTML5', 'CSS3', 'SCSS'],
     mobile: ['Expo (React Native)', 'Expo Router', 'React Native Web', 'NativeWind', 'EAS Build & Submit'],
     backend: ['Node.js', 'Express', 'Serverless', 'PHP', '.NET Core', 'MongoDB', 'MySQL', 'PostgreSQL', 'Supabase', 'Supabase Edge Functions (Deno)'],
-    cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure', 'AWS CodeBuild', 'Turborepo'],
+    cloud: ['AWS Lambda', 'EC2', 'S3', 'Kinesis', 'SQS', 'Jenkins', 'Azure', 'AWS CodeBuild', 'GitHub Actions', 'Turborepo', 'Playwright', 'Sentry'],
     aiTools: ['ChatGPT', 'Claude', 'Claude Code', 'GitHub Copilot', 'Cursor', 'n8n', 'Make', 'Tadabase Codebuilder']
   };
 
