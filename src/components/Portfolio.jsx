@@ -105,14 +105,13 @@ const Portfolio = () => {
       period: 'Jan 2025 - Present',
       type: 'Remote',
       highlights: [
-        'Provided end-to-end technical leadership across the full development lifecycle—frontend, backend, and infrastructure—translating business priorities into engineering roadmaps and architectural decisions.',
-        'Directed frontend and backend development using React, Next.js, Node.js, and AWS Lambda, ensuring cohesive delivery across the stack.',
-        'Facilitated team scrums, sprint planning, and weekly engineering syncs to drive consistent execution and team alignment.',
-        'Conducted code reviews to maintain code quality and mentor engineers on best practices.',
-        'Managed AWS EC2 instances and PM2 process management for production servers and services.',
-        'Administered Supabase infrastructure, including databases and auth configurations.',
-        'Authored Playwright end-to-end test scripts, expanding automated QA coverage and reducing regression risk.',
-        'Built and maintained CI/CD auto-deployment pipelines using AWS CodeBuild.'
+        'Provide end-to-end technical leadership for a team of 5 developers, facilitating scrums, sprint planning, and code reviews to drive consistent execution and mentorship.',
+        'Direct frontend and backend development using React, Next.js, Node.js, and AWS Lambda, ensuring cohesive delivery across the stack.',
+        'Architected a noVNC streaming setup on AWS EC2 integrated with Playwright to automate and remotely control browser-based workflows.',
+        'Resolved security vulnerabilities flagged by a third-party auditor, helping the application pass independent security certification.',
+        'Designed and administered the Supabase database architecture (schema, relations, and auth policies) as the app\'s primary datastore.',
+        'Built CI/CD pipelines with AWS CodeBuild, cutting deployment turnaround from manual, multi-day releases to same-day.',
+        'Manage AWS EC2/PM2 infrastructure and Playwright test coverage.'
       ]
     },
     {
@@ -294,7 +293,7 @@ const Portfolio = () => {
               </p>
 
               <div className="flex flex-wrap gap-3 mt-9 pl-5">
-                <a href="https://drive.google.com/file/d/1ndZq8pGPZgT5xOdXKjDX40_MQxsl6L8U/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-signal hover:bg-signal/90 text-ink px-5 py-2.5 rounded-sm transition-colors duration-200 text-sm font-semibold">
+                <a href="/Daryl_Tadeo_Resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-signal hover:bg-signal/90 text-ink px-5 py-2.5 rounded-sm transition-colors duration-200 text-sm font-semibold">
                   <Award size={18} />
                   View Resume
                 </a>

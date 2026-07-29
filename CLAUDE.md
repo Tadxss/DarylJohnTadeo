@@ -1,11 +1,37 @@
-# COPILOT.md — Daryl John Tadeo · Project Blueprint
+# CLAUDE.md — Daryl John Tadeo · Project Blueprint
 
-> Reference for GitHub Copilot (and future AI sessions) when making changes to the Portfolio or any sub-app.
+> Reference for Claude Code (and future AI sessions) when making changes to the Portfolio or any sub-app.
 > Keep this file updated whenever a new project, link, or design decision is added.
 
 ---
 
-## 1. Project Map
+## 1. Overview
+
+Personal portfolio SPA for Daryl John Tadeo, a Full Stack Developer based in the Philippines.
+Built with React 19, Vite, and Tailwind CSS 3.4, hosted on Netlify at https://daryltadeo.netlify.app/.
+
+## 2. Project Structure
+
+Everything lives in a single component: `src/components/Portfolio.jsx`.
+There are no routes, no sub-components, and no state management library — it is one long JSX file.
+`src/main.jsx` mounts `<Portfolio />` into `#root`. `src/App.jsx` is unused.
+`index.html` contains all SEO meta tags, Open Graph tags, JSON-LD structured data, and the GA4 snippet.
+
+## 3. Build and Dev
+
+```
+npm install       # install dependencies
+npm run dev       # start Vite dev server at http://localhost:5173
+npm run build     # production build → dist/
+npm run preview   # preview production build locally
+```
+
+Netlify deploys automatically from GitHub on push to main. Build command: `npm run build`, publish dir: `dist`.
+`netlify.toml` at the root handles SPA redirects.
+
+---
+
+## 4. Project Map (All Sub-Apps)
 
 | Project | Local Path | Netlify URL | GitHub |
 |---|---|---|---|
@@ -15,9 +41,7 @@
 | PdfToBase64 | `C:\Users\Daryl\Desktop\PdfToBase64` | https://pdftobase64.netlify.app/ | https://github.com/Tadxss/PdfToBase64 |
 | CaseWatch Landing | `C:\Users\Daryl\Desktop\CaseWatchLandingPage` | https://dt-casewatch.netlify.app/ | _(no GitHub repo yet)_ |
 
----
-
-## 2. Tech Stack (All Sub-Apps)
+## 5. Tech Stack (All Sub-Apps)
 
 - **Framework**: React 19 + Vite
 - **Styling**: Tailwind CSS 3.4
@@ -28,7 +52,7 @@
 
 ---
 
-## 3. Shared Credentials & Keys
+## 6. Shared Credentials & Keys
 
 | Service | Value |
 |---|---|
@@ -42,7 +66,7 @@
 
 ---
 
-## 4. Design System
+## 7. Design System
 
 ### Color Palette
 ```
@@ -68,6 +92,7 @@ Headings:    text-white
 - GitHub: `bg-gray-700 hover:bg-gray-600`
 - LinkedIn: `bg-blue-600 hover:bg-blue-700`
 - Hero buttons shape: `rounded-full px-6 py-3 hover:scale-105 transition-all duration-300`
+- No `text-center` on form sections — always use `text-left` on form wrappers
 
 ### Form Inputs
 ```
@@ -92,7 +117,7 @@ focus:outline-none focus:border-purple-500 transition-colors
 
 ---
 
-## 5. ContactModal Pattern (Sub-Apps)
+## 8. ContactModal Pattern (Sub-Apps)
 
 - **Title**: "Contact the Developer" (with `<Mail>` icon)
 - **Accent color**: Purple (`border-purple-500`, `bg-purple-600`)
@@ -109,7 +134,7 @@ focus:outline-none focus:border-purple-500 transition-colors
 
 ---
 
-## 6. Page Layout Pattern (Sub-Apps)
+## 9. Page Layout Pattern (Sub-Apps)
 
 ```jsx
 // Root: flex column to pin footer
@@ -139,7 +164,7 @@ Link: `https://www.buymeacoffee.com/daryljohnt`
 
 ---
 
-## 7. SEO Checklist (Per Sub-App)
+## 10. SEO Checklist (Per Sub-App)
 
 Each sub-app `index.html` must have:
 - `<title>` — descriptive, keyword-rich
@@ -170,11 +195,16 @@ Each sub-app `index.html` must have:
 
 ---
 
-## 8. Portfolio — Projects Array
+## 11. Key Data Locations in Portfolio.jsx
 
-Located in `src/components/Portfolio.jsx` → `const projects = [...]`
+- **Skills** — `const skills = { languages, frontend, backend, cloud, aiTools }`
+- **Experience** — `const experiences = [...]` — each entry has `title`, `company`, `period`, `type`, `highlights[]`
+- **Projects** — `const projects = [...]` — see below
+- **Hero buttons** — order is: View Resume → Upwork → GitHub → LinkedIn
+- **Contact form** — uses Web3Forms with `access_key: '9d2f6699-80d4-4345-bbe9-b78ece5a9513'`
+- **JSON-LD / sameAs** — in `index.html`, update if social links change
 
-Current entries (in order):
+Current project entries (in order):
 1. **Keyboard Tester Pro** — `https://keyboardtesterpro.netlify.app/`
 2. **Password Generator Pro** — `https://dt-passwordgeneratorpro.netlify.app/`
 3. **PDF ↔ Base64 Converter** — `https://pdftobase64.netlify.app/`
@@ -194,13 +224,15 @@ Current entries (in order):
 ```
 Insert **before** the "More Projects Coming Soon" entry.
 
+For concept projects not yet live, add `isConcept: true`, `landingLink: 'https://...'`, and set `demoLink: '#'`, `codeLink: '#'`.
+
 ---
 
-## 9. Portfolio — Hero Buttons
+## 12. Portfolio — Hero Buttons
 
 ```jsx
 // View Resume → Upwork → GitHub → LinkedIn
-<a href="[resume-url]">View Resume</a>
+<a href="/Daryl_Tadeo_Resume.pdf" target="_blank">View Resume</a>
 <a href="https://www.upwork.com/freelancers/~01f8efa6454f0250af">Upwork</a>  // bg-green-700
 <a href="https://github.com/Tadxss">GitHub</a>                               // bg-gray-700
 <a href="https://www.linkedin.com/in/daryljohntadeo/">LinkedIn</a>           // bg-blue-600
@@ -209,7 +241,17 @@ No "Get In Touch" button in hero — contact is via the footer form.
 
 ---
 
-## 10. Deployment Checklist
+## 13. Sub-App Ecosystem
+
+The portfolio references these live sub-apps (all React 19 + Vite + Tailwind, hosted on Netlify):
+- KeyboardTesterPro → `https://keyboardtesterpro.netlify.app/`
+- PasswordGeneratorPro → `https://dt-passwordgeneratorpro.netlify.app/`
+- PdfToBase64 → `https://pdftobase64.netlify.app/`
+- CaseWatch Landing → `https://dt-casewatch.netlify.app/`
+
+---
+
+## 14. Deployment Checklist
 
 When a sub-app is ready to ship:
 1. `git add . && git commit -m "feat: [description]" && git push` in the app folder
@@ -221,7 +263,7 @@ When a sub-app is ready to ship:
 
 ---
 
-## 11. Known Gaps / Outstanding Tasks
+## 15. Known Gaps / Outstanding Tasks
 
 | Item | Status |
 |---|---|
@@ -234,10 +276,10 @@ When a sub-app is ready to ship:
 
 ---
 
-## 12. Node.js Compatibility Note
+## 16. Node.js Compatibility Note
 
 **Current Node.js version: v20.11.0** — too old for `create-vite@9`.
 
-When creating a new sub-app, **do not** run `npm create vite@latest`.  
-Instead, manually scaffold: `package.json`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.jsx`, `src/App.jsx`.  
+When creating a new sub-app, **do not** run `npm create vite@latest`.
+Instead, manually scaffold: `package.json`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `eslint.config.js`, `index.html`, `src/main.jsx`, `src/App.jsx`.
 Then run `npm install` to pull dependencies.
