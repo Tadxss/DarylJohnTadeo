@@ -8,7 +8,7 @@
 ## 1. Overview
 
 Personal portfolio SPA for Daryl John Tadeo, a Full Stack Developer based in the Philippines.
-Built with React 19, Vite, and Tailwind CSS 3.4, hosted on Netlify at https://daryltadeo.netlify.app/.
+Built with React 19, Vite, and Tailwind CSS 3.4, hosted on Netlify at https://daryljohntadeo.space/ (primary domain, registered via Namecheap with Netlify DNS).
 
 ## 2. Project Structure
 
@@ -35,7 +35,7 @@ Netlify deploys automatically from GitHub on push to main. Build command: `npm r
 
 | Project | Local Path | Netlify URL | GitHub |
 |---|---|---|---|
-| Portfolio | `C:\Users\Daryl\Desktop\DarylJohnTadeo` | https://daryltadeo.netlify.app/ | https://github.com/Tadxss/DarylJohnTadeo |
+| Portfolio | `C:\Users\Daryl\Desktop\DarylJohnTadeo` | https://daryljohntadeo.space/ | https://github.com/Tadxss/DarylJohnTadeo |
 | KeyboardTesterPro | `C:\Users\Daryl\Desktop\KeyboardTesterPro` | https://keyboardtesterpro.netlify.app/ | https://github.com/Tadxss/KeyboardTesterPro |
 | PasswordGeneratorPro | `C:\Users\Daryl\Desktop\PasswordGeneratorPro` | https://dt-passwordgeneratorpro.netlify.app/ | https://github.com/Tadxss/PasswordGeneratorPro |
 | PdfToBase64 | `C:\Users\Daryl\Desktop\PdfToBase64` | https://pdftobase64.netlify.app/ | https://github.com/Tadxss/PdfToBase64 |
@@ -59,7 +59,7 @@ Netlify deploys automatically from GitHub on push to main. Build command: `npm r
 | Web3Forms `access_key` | `9d2f6699-80d4-4345-bbe9-b78ece5a9513` |
 | Web3Forms email | `daryltadss.workemail@gmail.com` |
 | Google Analytics 4 ID | `G-P1898N6HT7` (shared across all projects) |
-| Portfolio canonical URL | `https://daryltadeo.netlify.app/` |
+| Portfolio canonical URL | `https://daryljohntadeo.space/` |
 | Upwork profile | `https://www.upwork.com/freelancers/~01f8efa6454f0250af` |
 | GitHub profile | `https://github.com/Tadxss` |
 | LinkedIn | `https://www.linkedin.com/in/daryljohntadeo/` |
@@ -149,7 +149,7 @@ focus:outline-none focus:border-purple-500 transition-colors
 ```jsx
 <p className="text-slate-500 text-xs mt-1">
   Developed by{' '}
-  <a href="https://daryltadeo.netlify.app" target="_blank" rel="noopener noreferrer"
+  <a href="https://daryljohntadeo.space" target="_blank" rel="noopener noreferrer"
      className="text-purple-400 hover:text-purple-300 transition-colors">
     Daryl John Tadeo
   </a>

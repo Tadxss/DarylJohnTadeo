@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daryltadeo.netlify.app/sitemap.xml
+Sitemap: https://daryljohntadeo.space/sitemap.xml
