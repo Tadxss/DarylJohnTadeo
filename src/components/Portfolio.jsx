@@ -55,6 +55,52 @@ const Portfolio = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const [githubData, setGithubData] = useState(null);
+  const [githubStatus, setGithubStatus] = useState('loading'); // loading | success | error
+
+  useEffect(() => {
+    fetch('https://github-contributions-api.jogruber.de/v4/Tadxss?y=last')
+      .then((res) => {
+        if (!res.ok) throw new Error('GitHub contributions request failed');
+        return res.json();
+      })
+      .then((data) => {
+        setGithubData(data);
+        setGithubStatus('success');
+      })
+      .catch(() => setGithubStatus('error'));
+  }, []);
+
+  const githubWeeks = React.useMemo(() => {
+    if (!githubData?.contributions?.length) return [];
+    const days = githubData.contributions;
+    const weeks = [];
+    let currentWeek = [];
+    days.forEach((day, index) => {
+      const dayOfWeek = new Date(day.date + 'T00:00:00').getDay();
+      if (index === 0) {
+        for (let i = 0; i < dayOfWeek; i++) currentWeek.push(null);
+      }
+      currentWeek.push(day);
+      if (dayOfWeek === 6) {
+        weeks.push(currentWeek);
+        currentWeek = [];
+      }
+    });
+    if (currentWeek.length) weeks.push(currentWeek);
+    return weeks;
+  }, [githubData]);
+
+  const githubDotClass = (level) => {
+    switch (level) {
+      case 4: return 'bg-signal';
+      case 3: return 'bg-signal/70';
+      case 2: return 'bg-signal/40';
+      case 1: return 'bg-bone/30';
+      default: return 'bg-bone/10';
+    }
+  };
+
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
 
@@ -614,10 +660,46 @@ const Portfolio = () => {
         </div>
       </section>
 
+      {/* GitHub Activity Section */}
+      {githubStatus === 'success' && githubWeeks.length > 0 && (
+        <section id="github" className="py-24 border-t border-inkborder relative overflow-hidden">
+          <div className="max-w-6xl mx-auto px-6 relative">
+            <span aria-hidden="true" className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none">05</span>
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs uppercase tracking-widest text-signal font-medium">GitHub</p>
+              <a href="https://github.com/Tadxss" target="_blank" rel="noopener noreferrer" className="text-xs text-muted hover:text-bone flex items-center gap-1">
+                @Tadxss <ExternalLink size={12} aria-hidden="true" />
+              </a>
+            </div>
+            <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-16 text-bone">
+              Recent Activity
+            </h2>
+            <div className="overflow-x-auto pb-2">
+              <div className="flex gap-1 min-w-max">
+                {githubWeeks.map((week, wIndex) => (
+                  <div key={wIndex} className="flex flex-col gap-1">
+                    {week.map((day, dIndex) => (
+                      <div
+                        key={dIndex}
+                        title={day ? `${day.count} contributions on ${day.date}` : undefined}
+                        className={`w-2.5 h-2.5 rounded-sm ${day ? githubDotClass(day.level) : 'bg-transparent'}`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="text-muted text-sm mt-6 uppercase tracking-wide">
+              {(githubData?.total?.lastYear ?? 0).toLocaleString()} contributions in the last year
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Contact Section */}
       <section id="contact" className="py-24 border-t border-inkborder relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 relative">
-          <span aria-hidden="true" className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none">05</span>
+          <span aria-hidden="true" className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none">06</span>
           <p className="text-xs uppercase tracking-widest text-signal mb-3 font-medium">Contact</p>
           <h2 className="font-heading text-3xl md:text-4xl font-semibold mb-4 text-bone">
             Let's Work Together
