@@ -14,20 +14,37 @@ A modern, responsive portfolio website showcasing my experience as a Full Stack 
 ## 🛠️ Tech Stack
 | Category       | Technologies                 |
 |----------------|------------------------------|
-| Frontend       | React 18, JavaScript (ES6+)  |
+| Frontend       | React 19, JavaScript (ES6+)  |
 | Build Tool     | Vite                         |
 | Styling        | Tailwind CSS                 |
 | Icons          | Lucide React                 |
-| Deployment     | Vercel/Netlify/GitHub Pages  |
+| Testing        | Vitest, React Testing Library |
+| Deployment     | Netlify                      |
 
 ## 🚀 Quick Start
 ### Prerequisites
-- Node.js ≥16
-- npm/yarn/pnpm
+- Node.js ≥20
+- npm
 
 ### Installation
 ```bash
-git clone https://github.com/Tadxss/portfolio.git
-cd portfolio
+git clone https://github.com/Tadxss/DarylJohnTadeo.git
+cd DarylJohnTadeo
 npm install
+cp .env.example .env   # fill in VITE_WEB3FORMS_ACCESS_KEY
 npm run dev
+```
+
+### Scripts
+```bash
+npm run dev            # start the dev server
+npm run build           # production build → dist/
+npm run preview          # preview the production build locally
+npm run lint               # ESLint
+npm run check-types         # TypeScript check (tsc --noEmit)
+npm run format                # Prettier --write
+npm run format:check           # Prettier --check
+npm test                        # run the Vitest suite
+```
+
+See `CLAUDE.md` for the full project structure, conventions, and data-editing guide.
