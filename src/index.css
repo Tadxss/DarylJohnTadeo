@@ -8,8 +8,8 @@
   font-weight: 400;
 
   color-scheme: dark;
-  color: #F2EFE9;
-  background-color: #0B0D10;
+  color: #f2efe9;
+  background-color: #0b0d10;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,12 +18,12 @@
 }
 
 ::selection {
-  background-color: #FF5A1F;
-  color: #0B0D10;
+  background-color: #ff5a1f;
+  color: #0b0d10;
 }
 
 :focus-visible {
-  outline: 2px solid #FF5A1F;
+  outline: 2px solid #ff5a1f;
   outline-offset: 2px;
 }
 

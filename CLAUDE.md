@@ -12,22 +12,44 @@ Built with React 19, Vite, and Tailwind CSS 3.4, hosted on Netlify at https://da
 
 ## 2. Project Structure
 
-Everything lives in a single component: `src/components/Portfolio.jsx`.
-There are no routes, no sub-components, and no state management library — it is one long JSX file.
-`src/main.jsx` mounts `<Portfolio />` into `#root`. `src/App.jsx` is unused.
-`index.html` contains all SEO meta tags, Open Graph tags, JSON-LD structured data, and the GA4 snippet.
+`src/components/Portfolio.jsx` is a thin orchestrator that assembles one component per page section:
+`Navigation`, `Hero`, `About`, `Experience`, `Skills`, `Projects`, `GithubActivity`, `Contact`, `Footer`,
+plus `StructuredData` (JSON-LD) and `ErrorBoundary` (top-level crash fallback, wired in `main.jsx`).
 
-## 3. Build and Dev
+- `src/data/` — plain data modules consumed by components: `skills.js`, `experiences.js`, `projects.js`
+  (also exports `sideProjects`). Edit these to change content; no JSX in this folder.
+- `src/lib/` — framework-agnostic functions, one operation per file: `github.js` (fetch + week-grouping
+  + dot-color helpers) and `contact.js` (`submitContactForm`, reads the Web3Forms key from env).
+- `src/hooks/` — React hooks that wrap `lib/` functions with state: `useGithubContributions.js`,
+  `useSeoMetaTags.js` (the `<head>` meta-tag injection previously inline in `Portfolio.jsx`).
+- `src/test/setup.js` — Vitest + Testing Library setup (jest-dom matchers, RTL `cleanup` after each test).
+- Tests are colocated next to the file they cover (`Contact.jsx` / `Contact.test.jsx`, `github.js` /
+  `github.test.js`), not in a separate `tests/` folder.
+- There are no routes and no global state management library — state is local `useState`/`useEffect`
+  per component (e.g. `Contact.jsx` owns its own form state, `Navigation.jsx` owns scroll state).
+- `src/main.jsx` mounts `<Portfolio />` (wrapped in `ErrorBoundary`) into `#root`. `src/App.jsx` was
+  removed as unused scaffold indirection.
+- `index.html` contains all SEO meta tags, Open Graph tags, JSON-LD structured data, and the GA4 snippet.
+
+## 3. Build, Dev, and Quality Gates
 
 ```
-npm install       # install dependencies
-npm run dev       # start Vite dev server at http://localhost:5173
-npm run build     # production build → dist/
-npm run preview   # preview production build locally
+npm install         # install dependencies
+npm run dev          # start Vite dev server at http://localhost:5173
+npm run build         # production build → dist/
+npm run preview       # preview production build locally
+npm run lint           # ESLint (flat config), zero warnings expected
+npm run check-types     # tsc --noEmit (allowJs, checkJs off — opt-in per file/as files are converted)
+npm run format          # Prettier --write over src/**/*.{js,jsx,css}
+npm run format:check     # Prettier --check, used in CI
+npm test                  # Vitest run (jsdom environment)
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint → check-types → format:check → test → build on every push/PR to `main`.
 
 Netlify deploys automatically from GitHub on push to main. Build command: `npm run build`, publish dir: `dist`.
-`netlify.toml` at the root handles SPA redirects.
+`netlify.toml` at the root handles SPA redirects. `dist/` and `.DS_Store` are gitignored — Netlify builds
+from source, they should never be committed.
 
 ---
 
@@ -54,9 +76,12 @@ Netlify deploys automatically from GitHub on push to main. Build command: `npm r
 
 ## 6. Shared Credentials & Keys
 
+The Web3Forms access key is **not** hardcoded in source or in this file — it's read from
+`VITE_WEB3FORMS_ACCESS_KEY` in a local, gitignored `.env` (see `.env.example` for the variable name;
+get the actual value from Web3Forms dashboard or a teammate, not from git history).
+
 | Service | Value |
 |---|---|
-| Web3Forms `access_key` | `9d2f6699-80d4-4345-bbe9-b78ece5a9513` |
 | Web3Forms email | `daryltadss.workemail@gmail.com` |
 | Google Analytics 4 ID | `G-P1898N6HT7` (shared across all projects) |
 | Portfolio canonical URL | `https://daryljohntadeo.space/` |
@@ -66,7 +91,13 @@ Netlify deploys automatically from GitHub on push to main. Build command: `npm r
 
 ---
 
-## 7. Design System
+## 7. Design System (Sub-Apps — NOT the Portfolio)
+
+> The palette and component patterns below apply to the sub-app ecosystem (KeyboardTesterPro,
+> PasswordGeneratorPro, PdfToBase64, CaseWatch Landing). The Portfolio itself uses a different,
+> custom palette defined in `tailwind.config.js`: `ink` (#0B0D10), `inklight` (#14171B), `inkborder`
+> (#262A2F), `bone` (#F2EFE9), `signal` (#FF5A1F), `muted` (#8A8F98), with `Fraunces` for headings and
+> `IBM Plex Sans` for body text. Don't apply the slate/purple palette below to Portfolio.jsx.
 
 ### Color Palette
 ```
@@ -195,23 +226,21 @@ Each sub-app `index.html` must have:
 
 ---
 
-## 11. Key Data Locations in Portfolio.jsx
+## 11. Key Data Locations
 
-- **Skills** — `const skills = { languages, frontend, backend, cloud, aiTools }`
-- **Experience** — `const experiences = [...]` — each entry has `title`, `company`, `period`, `type`, `highlights[]`
-- **Projects** — `const projects = [...]` — see below
-- **Hero buttons** — order is: View Resume → Upwork → GitHub → LinkedIn
-- **Contact form** — uses Web3Forms with `access_key: '9d2f6699-80d4-4345-bbe9-b78ece5a9513'`
-- **JSON-LD / sameAs** — in `index.html`, update if social links change
-
-Current project entries (in order):
-1. **Keyboard Tester Pro** — `https://keyboardtesterpro.netlify.app/`
-2. **Password Generator Pro** — `https://dt-passwordgeneratorpro.netlify.app/`
-3. **PDF ↔ Base64 Converter** — `https://pdftobase64.netlify.app/`
-4. **CaseWatch** (`isConcept: true`) — `landingLink: 'https://dt-casewatch.netlify.app/'`, `demoLink: '#'`
-5. **More Projects Coming Soon** — placeholder
+Data lives in `src/data/`, not inline in components:
+- **Skills** — `src/data/skills.js`: `{ languages, frontend, mobile, backend, cloud, aiTools }`
+- **Experience** — `src/data/experiences.js`: array of `{ title, company, period, type, highlights[] }`
+  (some entries also have `progression: [...]` for title changes at the same company)
+- **Projects** — `src/data/projects.js`: exports `projects` (the two featured cards, currently Votero and
+  CaseWatch) and `sideProjects` (the smaller "also shipped" grid: Keyboard Tester, Password Generator,
+  PDF ↔ Base64 Converter, JSON Formatter & Beautifier)
+- **Hero buttons** — `src/components/Hero.jsx`, order is: View Resume → GitHub → LinkedIn (no Upwork link)
+- **Contact form** — `src/lib/contact.js`, reads the Web3Forms key from `VITE_WEB3FORMS_ACCESS_KEY` (see §6)
+- **JSON-LD / sameAs** — `src/components/StructuredData.jsx`, update if social links change
 
 ### Adding a new project
+Edit `src/data/projects.js`:
 ```js
 {
   title: 'App Name',
@@ -219,25 +248,24 @@ Current project entries (in order):
   description: 'One sentence description.',
   features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'],
   demoLink: 'https://[app].netlify.app/',
-  codeLink: 'https://github.com/Tadxss/[Repo]'
+  codeLink: 'https://github.com/Tadxss/[Repo]',
 }
 ```
-Insert **before** the "More Projects Coming Soon" entry.
-
-For concept projects not yet live, add `isConcept: true`, `landingLink: 'https://...'`, and set `demoLink: '#'`, `codeLink: '#'`.
+For concept projects not yet live, add `isConcept: true`, `landingLink: 'https://...'`, and set
+`demoLink: '#'`, `codeLink: '#'`. Small solo tools without a full case-study go in `sideProjects` instead
+(shape: `title`, `description`, `demoLink`, `codeLink`).
 
 ---
 
 ## 12. Portfolio — Hero Buttons
 
 ```jsx
-// View Resume → Upwork → GitHub → LinkedIn
+// View Resume → GitHub → LinkedIn
 <a href="/Daryl_Tadeo_Resume.pdf" target="_blank">View Resume</a>
-<a href="https://www.upwork.com/freelancers/~01f8efa6454f0250af">Upwork</a>  // bg-green-700
-<a href="https://github.com/Tadxss">GitHub</a>                               // bg-gray-700
-<a href="https://www.linkedin.com/in/daryljohntadeo/">LinkedIn</a>           // bg-blue-600
+<a href="https://github.com/Tadxss">GitHub</a>
+<a href="https://www.linkedin.com/in/daryljohntadeo/">LinkedIn</a>
 ```
-No "Get In Touch" button in hero — contact is via the footer form.
+No "Get In Touch" button and no Upwork link in hero — contact is via the Contact section's form.
 
 ---
 
@@ -258,7 +286,7 @@ When a sub-app is ready to ship:
 2. Netlify auto-deploys from the connected GitHub repo
 3. Verify the Netlify build log — no errors
 4. Submit `https://[app-url]/sitemap.xml` in Google Search Console
-5. Update `Portfolio.jsx` projects array with live links
+5. Update `src/data/projects.js` with live links (see §11)
 6. Push Portfolio: `git add . && git commit -m "chore: add [app] to portfolio" && git push`
 
 ---

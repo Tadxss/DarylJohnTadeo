@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://daryljohntadeo.space/sitemap.xml
