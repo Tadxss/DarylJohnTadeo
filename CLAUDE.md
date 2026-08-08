@@ -61,6 +61,7 @@ from source, they should never be committed.
 | KeyboardTesterPro | `C:\Users\Daryl\Desktop\KeyboardTesterPro` | https://keyboardtesterpro.netlify.app/ | https://github.com/Tadxss/KeyboardTesterPro |
 | PasswordGeneratorPro | `C:\Users\Daryl\Desktop\PasswordGeneratorPro` | https://dt-passwordgeneratorpro.netlify.app/ | https://github.com/Tadxss/PasswordGeneratorPro |
 | PdfToBase64 | `C:\Users\Daryl\Desktop\PdfToBase64` | https://pdftobase64.netlify.app/ | https://github.com/Tadxss/PdfToBase64 |
+| CodeDiff | `C:\Users\Daryl\source\repos\CodeDiff` | https://codedifference.netlify.app/ | https://github.com/Tadxss/CodeDiff |
 | CaseWatch Landing | `C:\Users\Daryl\Desktop\CaseWatchLandingPage` | https://dt-casewatch.netlify.app/ | _(no GitHub repo yet)_ |
 
 ## 5. Tech Stack (All Sub-Apps)
@@ -94,7 +95,7 @@ get the actual value from Web3Forms dashboard or a teammate, not from git histor
 ## 7. Design System (Sub-Apps — NOT the Portfolio)
 
 > The palette and component patterns below apply to the sub-app ecosystem (KeyboardTesterPro,
-> PasswordGeneratorPro, PdfToBase64, CaseWatch Landing). The Portfolio itself uses a different,
+> PasswordGeneratorPro, PdfToBase64, CodeDiff, CaseWatch Landing). The Portfolio itself uses a different,
 > custom palette defined in `tailwind.config.js`: `ink` (#0B0D10), `inklight` (#14171B), `inkborder`
 > (#262A2F), `bone` (#F2EFE9), `signal` (#FF5A1F), `muted` (#8A8F98), with `Fraunces` for headings and
 > `IBM Plex Sans` for body text. Don't apply the slate/purple palette below to Portfolio.jsx.
@@ -234,7 +235,7 @@ Data lives in `src/data/`, not inline in components:
   (some entries also have `progression: [...]` for title changes at the same company)
 - **Projects** — `src/data/projects.js`: exports `projects` (the two featured cards, currently Votero and
   CaseWatch) and `sideProjects` (the smaller "also shipped" grid: Keyboard Tester, Password Generator,
-  PDF ↔ Base64 Converter, JSON Formatter & Beautifier)
+  PDF ↔ Base64 Converter, JSON Formatter & Beautifier, CodeDiff)
 - **Hero buttons** — `src/components/Hero.jsx`, order is: View Resume → GitHub → LinkedIn (no Upwork link)
 - **Contact form** — `src/lib/contact.js`, reads the Web3Forms key from `VITE_WEB3FORMS_ACCESS_KEY` (see §6)
 - **JSON-LD / sameAs** — `src/components/StructuredData.jsx`, update if social links change
@@ -275,6 +276,7 @@ The portfolio references these live sub-apps (all React 19 + Vite + Tailwind, ho
 - KeyboardTesterPro → `https://keyboardtesterpro.netlify.app/`
 - PasswordGeneratorPro → `https://dt-passwordgeneratorpro.netlify.app/`
 - PdfToBase64 → `https://pdftobase64.netlify.app/`
+- CodeDiff → `https://codedifference.netlify.app/`
 - CaseWatch Landing → `https://dt-casewatch.netlify.app/`
 
 ---
