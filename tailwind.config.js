@@ -7,16 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#0B0D10',
-        inklight: '#14171B',
-        inkborder: '#262A2F',
-        bone: '#F2EFE9',
+        ink: '#050505',
+        inklight: '#0F0F10',
+        inkborder: '#27272A',
+        bone: '#F4F4F3',
         signal: '#FF5A1F',
-        muted: '#8A8F98',
+        muted: '#71717A',
       },
       fontFamily: {
-        heading: ['Fraunces', 'serif'],
-        body: ['"IBM Plex Sans"', 'sans-serif'],
+        heading: ['"Geist Mono"', 'monospace'],
+        body: ['"Geist Mono"', 'monospace'],
       },
     },
   },

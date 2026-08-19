@@ -34,12 +34,6 @@ export const projects = [
 
 export const sideProjects = [
   {
-    title: 'Keyboard Tester',
-    description: 'Real-time key detection and testing tool, no install needed.',
-    demoLink: 'https://freekeyboardtester.netlify.app/',
-    codeLink: 'https://github.com/Tadxss/KeyboardTesterPro',
-  },
-  {
     title: 'Password Generator',
     description: 'Crypto-secure password generation with strength scoring, 100% client-side.',
     demoLink: 'https://freepasswordgenerat0r.netlify.app/',
@@ -52,15 +46,15 @@ export const sideProjects = [
     codeLink: 'https://github.com/Tadxss/PdfToBase64',
   },
   {
-    title: 'JSON Formatter & Beautifier',
-    description: 'Beautify, minify, and clean up JSON entirely client-side.',
-    demoLink: 'https://freejsonformatterbeautifier.netlify.app/',
-    codeLink: 'https://github.com/Tadxss/FreeJsonFormatterBeautifier',
-  },
-  {
     title: 'CodeDiff',
     description: 'Line and word-level text/code diff checker with merge and file upload, 100% client-side.',
     demoLink: 'https://codedifference.netlify.app/',
     codeLink: 'https://github.com/Tadxss/CodeDiff',
+  },
+  {
+    title: 'JSON Formatter & Beautifier',
+    description: 'Beautify, minify, and clean up JSON entirely client-side.',
+    demoLink: 'https://freejsonformatterbeautifier.netlify.app/',
+    codeLink: 'https://github.com/Tadxss/FreeJsonFormatterBeautifier',
   },
 ];

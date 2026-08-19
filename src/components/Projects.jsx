@@ -68,7 +68,7 @@ export default function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                    project.isConcept
+                    project.isConcept && !project.landingLink
                       ? 'text-muted cursor-not-allowed pointer-events-none'
                       : 'text-bone hover:text-signal'
                   }`}

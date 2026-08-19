@@ -13,15 +13,23 @@ Built with React 19, Vite, and Tailwind CSS 3.4, hosted on Netlify at https://da
 ## 2. Project Structure
 
 `src/components/Portfolio.jsx` is a thin orchestrator that assembles one component per page section:
-`Navigation`, `Hero`, `About`, `Experience`, `Skills`, `Projects`, `GithubActivity`, `Contact`, `Footer`,
+`Sidebar`, `Hero`, `About`, `Experience`, `Skills`, `Projects`, `GithubActivity`, `Contact`, `Footer`,
 plus `StructuredData` (JSON-LD) and `ErrorBoundary` (top-level crash fallback, wired in `main.jsx`).
+`Sidebar` (`src/components/Sidebar.jsx`) replaced the old fixed top `Navigation` bar — it's a persistent
+fixed left column on `lg:` and up (section nav links, social icons, and visitor stats, see §11 "Visitor
+stats"), and collapses to a hamburger-triggered overlay drawer with the same content below `lg`. The
+section tree is wrapped in a `lg:pl-64` div in `Portfolio.jsx` so content clears the fixed sidebar on
+desktop.
 
 - `src/data/` — plain data modules consumed by components: `skills.js`, `experiences.js`, `projects.js`
   (also exports `sideProjects`). Edit these to change content; no JSX in this folder.
 - `src/lib/` — framework-agnostic functions, one operation per file: `github.js` (fetch + week-grouping
-  + dot-color helpers) and `contact.js` (`submitContactForm`, reads the Web3Forms key from env).
+  + dot-color helpers), `contact.js` (`submitContactForm`, reads the Web3Forms key from env),
+  `firebase.js` (initializes the Firebase app/Realtime Database from `VITE_FIREBASE_*` env vars), and
+  `analytics.js` (view-count transaction + live-viewer presence, see §11 "Visitor stats").
 - `src/hooks/` — React hooks that wrap `lib/` functions with state: `useGithubContributions.js`,
-  `useSeoMetaTags.js` (the `<head>` meta-tag injection previously inline in `Portfolio.jsx`).
+  `useSeoMetaTags.js` (the `<head>` meta-tag injection previously inline in `Portfolio.jsx`), and
+  `useVisitorStats.js` (wraps `lib/analytics.js`, drives the Footer's view-count/live-viewer badge).
 - `src/test/setup.js` — Vitest + Testing Library setup (jest-dom matchers, RTL `cleanup` after each test).
 - Tests are colocated next to the file they cover (`Contact.jsx` / `Contact.test.jsx`, `github.js` /
   `github.test.js`), not in a separate `tests/` folder.
@@ -80,6 +88,13 @@ from source, they should never be committed.
 The Web3Forms access key is **not** hardcoded in source or in this file — it's read from
 `VITE_WEB3FORMS_ACCESS_KEY` in a local, gitignored `.env` (see `.env.example` for the variable name;
 get the actual value from Web3Forms dashboard or a teammate, not from git history).
+
+The visitor-stats feature (see §11 "Visitor stats") reads a Firebase web app config from
+`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_DATABASE_URL`,
+`VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` — same gitignored `.env` convention, values from
+the Firebase console (project settings → your web app), not from git history. Firebase Realtime Database
+security rules must be set in the console (not in this repo) to allow only `+1` writes to `/stats/viewCount`
+and anonymous create/delete of single leaf nodes under `/liveViewers/$id`.
 
 | Service | Value |
 |---|---|
@@ -239,6 +254,13 @@ Data lives in `src/data/`, not inline in components:
 - **Hero buttons** — `src/components/Hero.jsx`, order is: View Resume → GitHub → LinkedIn (no Upwork link)
 - **Contact form** — `src/lib/contact.js`, reads the Web3Forms key from `VITE_WEB3FORMS_ACCESS_KEY` (see §6)
 - **JSON-LD / sameAs** — `src/components/StructuredData.jsx`, update if social links change
+- **Visitor stats** — `src/lib/analytics.js` (Firebase Realtime Database: transaction-based view counter
+  at `/stats/viewCount`, presence-based live-viewer count at `/liveViewers` using `onDisconnect`) wrapped
+  by `src/hooks/useVisitorStats.js` and rendered inside `src/components/Sidebar.jsx` (bottom of the
+  fixed desktop sidebar / mobile drawer, not the Footer). The view
+  count increments once per browser session (`sessionStorage` guard); the stats block hides itself on
+  `status === 'loading'`/`'error'` so a Firebase outage never breaks the page. Requires the
+  `VITE_FIREBASE_*` env vars (see §6).
 
 ### Adding a new project
 Edit `src/data/projects.js`:

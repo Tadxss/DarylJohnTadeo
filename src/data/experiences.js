@@ -21,6 +21,7 @@ export const experiences = [
     period: 'Nov 2022 - Jan 2025',
     type: 'Remote',
     highlights: [
+      'Contributed to a CMS for mortgage companies and advisors to run marketing campaigns across Facebook, WhatsApp, SMS, calls, and Telegram',
       'Developed scalable applications with Angular, React, and TypeScript',
       'Built serverless backends using AWS Lambda, SQS, and Kinesis',
       'Integrated APIs (Twilio, MailGun) for communication solutions',
@@ -33,9 +34,11 @@ export const experiences = [
     period: 'Sep 2023 - Jan 2024',
     type: 'Remote',
     highlights: [
+      'Contributed to SuiteSpot, a mobile app for property owners to manage maintenance requests and track property status in real time',
       'Built dynamic frontends with Angular, Ionic, and TypeScript',
       'Maintained robust backends with Node.js and MongoDB',
       'Achieved high code quality through SonarQube testing',
+      'Mentored by senior developers while participating in scrums, code reviews, and sprint planning',
     ],
   },
   {
@@ -44,6 +47,7 @@ export const experiences = [
     period: 'Apr 2022 - May 2023',
     type: 'Remote',
     highlights: [
+      'Built a player-facing gaming/betting platform and an admin CMS — now live as Buenas — including reporting dashboards and audit trails for PAGCOR-certified compliance',
       'Delivered solutions using Ionic, Angular, and TypeScript',
       'Implemented PHP/MySQL backends with optimized performance',
       'Integrated payment gateways and third-party APIs',

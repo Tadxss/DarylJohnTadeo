@@ -31,11 +31,11 @@ export default function About() {
             </p>
             <div className="grid grid-cols-2 gap-8 border-t border-inkborder pt-8">
               <div>
-                <div className="font-heading text-4xl font-semibold text-signal mb-1">4+</div>
+                <div className="font-heading text-4xl font-semibold text-bone mb-1">4+</div>
                 <div className="text-muted text-sm">Years Experience</div>
               </div>
               <div>
-                <div className="font-heading text-4xl font-semibold text-signal mb-1">4</div>
+                <div className="font-heading text-4xl font-semibold text-bone mb-1">4</div>
                 <div className="text-muted text-sm">Companies Shipped At</div>
               </div>
             </div>
