@@ -1,10 +1,12 @@
+import { motion as Motion } from 'motion/react';
 import { CheckCircle2, ExternalLink, Github, Lightbulb } from 'lucide-react';
 import { projects, sideProjects } from '../data/projects';
+import Reveal from './Reveal';
 
 export default function Projects() {
   return (
     <section id="projects" className="py-24 border-t border-inkborder relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative">
+      <Reveal className="max-w-6xl mx-auto px-6 relative">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none"
@@ -21,8 +23,10 @@ export default function Projects() {
         </p>
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <article
+            <Motion.article
               key={index}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.2 }}
               className={`p-8 border transition-colors duration-300 flex flex-col ${project.isFeatured ? 'border-signal/60 bg-signal/5' : 'border-inkborder hover:border-bone/30'}`}
             >
               <header className="flex items-start justify-between mb-4 gap-3">
@@ -92,7 +96,7 @@ export default function Projects() {
                   {project.isConcept ? 'Pre-seed' : 'Code'}
                 </a>
               </footer>
-            </article>
+            </Motion.article>
           ))}
         </div>
 
@@ -129,7 +133,7 @@ export default function Projects() {
             ))}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

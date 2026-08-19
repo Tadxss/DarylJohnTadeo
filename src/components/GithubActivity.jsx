@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { githubDotClass } from '../lib/github';
 import { useGithubContributions } from '../hooks/useGithubContributions';
+import Reveal from './Reveal';
 
 export default function GithubActivity({ username }) {
   const { data, status, weeks } = useGithubContributions(username);
@@ -9,7 +10,7 @@ export default function GithubActivity({ username }) {
 
   return (
     <section id="github" className="py-24 border-t border-inkborder relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative">
+      <Reveal className="max-w-6xl mx-auto px-6 relative">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none"
@@ -48,7 +49,7 @@ export default function GithubActivity({ username }) {
         <p className="text-muted text-sm mt-6 uppercase tracking-wide">
           {(data?.total?.lastYear ?? 0).toLocaleString()} contributions in the last year
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,10 +1,11 @@
 import { Fragment } from 'react';
 import { experiences } from '../data/experiences';
+import Reveal from './Reveal';
 
 export default function Experience() {
   return (
     <section id="experience" className="py-24 border-t border-inkborder relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative">
+      <Reveal className="max-w-6xl mx-auto px-6 relative">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none"
@@ -59,7 +60,7 @@ export default function Experience() {
             </article>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

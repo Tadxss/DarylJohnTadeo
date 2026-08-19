@@ -63,15 +63,27 @@ describe('analytics', () => {
     expect(remove).toHaveBeenCalledWith(mockRef);
   });
 
-  it('subscribes to the live viewer count using the child count', () => {
+  it('subscribes to the live viewer count derived from the snapshot value', () => {
     const callback = vi.fn();
     onValue.mockImplementation((_ref, successCb) => {
-      successCb({ numChildren: () => 4 });
+      successCb({ val: () => ({ a: true, b: true, c: true, d: true }) });
       return vi.fn();
     });
 
     subscribeToLiveViewerCount(callback);
 
     expect(callback).toHaveBeenCalledWith(4);
+  });
+
+  it('reports zero live viewers when the snapshot value is empty', () => {
+    const callback = vi.fn();
+    onValue.mockImplementation((_ref, successCb) => {
+      successCb({ val: () => null });
+      return vi.fn();
+    });
+
+    subscribeToLiveViewerCount(callback);
+
+    expect(callback).toHaveBeenCalledWith(0);
   });
 });

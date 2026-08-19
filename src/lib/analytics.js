@@ -19,5 +19,12 @@ export function registerLiveViewer() {
 
 export function subscribeToLiveViewerCount(callback, onError) {
   const viewersRef = ref(database, 'liveViewers');
-  return onValue(viewersRef, (snapshot) => callback(snapshot.numChildren()), onError);
+  return onValue(
+    viewersRef,
+    (snapshot) => {
+      const value = snapshot.val();
+      callback(value ? Object.keys(value).length : 0);
+    },
+    onError
+  );
 }

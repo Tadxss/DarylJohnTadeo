@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Sidebar from './Sidebar';
 import { useVisitorStats } from '../hooks/useVisitorStats';
@@ -73,6 +73,6 @@ describe('Sidebar', () => {
     expect(screen.getByLabelText('Close menu')).toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText('Close menu'));
-    expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByLabelText('Close menu')).not.toBeInTheDocument());
   });
 });

@@ -21,6 +21,18 @@ stats"), and collapses to a hamburger-triggered overlay drawer with the same con
 section tree is wrapped in a `lg:pl-64` div in `Portfolio.jsx` so content clears the fixed sidebar on
 desktop.
 
+Motion (`motion` npm package, i.e. Framer Motion) drives the site's animation: `src/components/Reveal.jsx`
+is a shared `motion.div` scroll-reveal wrapper (fade-up on `whileInView`, `viewport={{ once: true }}`,
+respects `useReducedMotion()`) used by `About`, `Experience`, `Skills`, `Projects`, `GithubActivity`, and
+`Contact`. `Hero.jsx` has its own staggered entrance (`container`/`item` variants). `Sidebar.jsx`'s mobile
+drawer uses `AnimatePresence` for its slide-in/backdrop-fade. Project cards (`Projects.jsx`) and skill
+group cards (`Skills.jsx`) get a small `whileHover={{ y: ... }}` lift. **Import convention**: this repo's
+ESLint config doesn't reliably detect `<motion.div>`-style JSX member-expression usage, so `motion` is
+always imported aliased as `Motion` (`import { motion as Motion } from 'motion/react'`) and used as
+`<Motion.div>` etc. — follow this pattern in any new file using Framer Motion, or `no-unused-vars` will
+false-positive. Tests need `IntersectionObserver` mocked (see `src/test/setup.js`) since jsdom doesn't
+implement it and `Reveal`/`whileInView` depend on it.
+
 - `src/data/` — plain data modules consumed by components: `skills.js`, `experiences.js`, `projects.js`
   (also exports `sideProjects`). Edit these to change content; no JSX in this folder.
 - `src/lib/` — framework-agnostic functions, one operation per file: `github.js` (fetch + week-grouping

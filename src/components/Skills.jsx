@@ -1,8 +1,12 @@
+import { motion as Motion } from 'motion/react';
 import { skills } from '../data/skills';
+import Reveal from './Reveal';
 
 function SkillGroup({ title, items, highlighted = false }) {
   return (
-    <div
+    <Motion.div
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.2 }}
       className={`p-6 border ${highlighted ? 'border-signal/50 bg-signal/5' : 'border-inkborder'}`}
     >
       <h3 className="font-heading text-base font-semibold mb-4 text-bone">{title}</h3>
@@ -20,14 +24,14 @@ function SkillGroup({ title, items, highlighted = false }) {
           </span>
         ))}
       </div>
-    </div>
+    </Motion.div>
   );
 }
 
 export default function Skills() {
   return (
     <section id="skills" className="py-24 border-t border-inkborder relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative">
+      <Reveal className="max-w-6xl mx-auto px-6 relative">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-8 right-6 font-heading text-bone/[0.05] text-[8rem] md:text-[10rem] leading-none"
@@ -50,7 +54,7 @@ export default function Skills() {
             <SkillGroup title="AI & Low-Code Tools" items={skills.aiTools} highlighted />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

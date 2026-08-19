@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import { Eye, Github, Linkedin, Menu, User, X } from 'lucide-react';
 import { useVisitorStats } from '../hooks/useVisitorStats';
 
@@ -123,25 +124,37 @@ export default function Sidebar() {
         </div>
       </div>
 
-      {isOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div
-            className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="absolute inset-y-0 left-0 w-72 bg-ink border-r border-inkborder">
-            <button
+      <AnimatePresence>
+        {isOpen && (
+          <div className="lg:hidden fixed inset-0 z-50">
+            <Motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
               onClick={() => setIsOpen(false)}
-              aria-label="Close menu"
-              className="absolute top-8 right-6 text-bone"
+              aria-hidden="true"
+            />
+            <Motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="absolute inset-y-0 left-0 w-72 bg-ink border-r border-inkborder"
             >
-              <X size={22} />
-            </button>
-            <SidebarContent onNavigate={() => setIsOpen(false)} />
+              <button
+                onClick={() => setIsOpen(false)}
+                aria-label="Close menu"
+                className="absolute top-8 right-6 text-bone"
+              >
+                <X size={22} />
+              </button>
+              <SidebarContent onNavigate={() => setIsOpen(false)} />
+            </Motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </>
   );
 }
