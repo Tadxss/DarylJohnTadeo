@@ -83,7 +83,7 @@ export default function Projects() {
                     ? 'Landing Page'
                     : project.isConcept
                       ? 'In Planning'
-                      : 'Live Demo'}
+                      : 'Try It Live'}
                 </a>
                 <a
                   href={project.codeLink}

@@ -1,5 +1,20 @@
 export const projects = [
   {
+    title: 'Delft',
+    tech: ['Next.js', 'Supabase', 'Tailwind CSS', 'Turborepo', 'BlockNote'],
+    description:
+      'A personal, zero-cost records and notes workspace — recursive pages with a block editor, an encrypted credentials vault, and an Excalidraw-style canvas, all isolated per-workspace via Postgres row-level security.',
+    features: [
+      'Recursive page tree with BlockNote editor & autosave',
+      'Encrypted credentials vault with nested folders',
+      'Excalidraw-style canvas',
+      'Publish any page to a public read-only share link',
+    ],
+    demoLink: 'https://delft.vercel.app',
+    codeLink: 'https://github.com/Tadxss/delft',
+    isFeatured: true,
+  },
+  {
     title: 'Votero',
     tech: ['Next.js', 'Supabase', 'Tailwind CSS', 'Realtime', 'QR Codes'],
     description:
