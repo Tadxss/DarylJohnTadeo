@@ -1,6 +1,6 @@
 export const projects = [
   {
-    title: 'Delft',
+    title: 'CrowScribe',
     tech: ['Next.js', 'Supabase', 'Tailwind CSS', 'Turborepo', 'BlockNote'],
     description:
       'A personal, zero-cost records and notes workspace — recursive pages with a block editor, an encrypted credentials vault, and an Excalidraw-style canvas, all isolated per-workspace via Postgres row-level security.',
@@ -10,7 +10,7 @@ export const projects = [
       'Excalidraw-style canvas',
       'Publish any page to a public read-only share link',
     ],
-    demoLink: 'https://delft.vercel.app',
+    demoLink: 'https://crowscribe.vercel.app',
     codeLink: 'https://github.com/Tadxss/delft',
     isFeatured: true,
   },
