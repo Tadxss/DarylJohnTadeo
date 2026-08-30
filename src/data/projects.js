@@ -10,7 +10,7 @@ export const projects = [
       'Excalidraw-style canvas',
       'Publish any page to a public read-only share link',
     ],
-    demoLink: 'https://crowscribe.vercel.app',
+    demoLink: 'https://crowscribe.space',
     codeLink: 'https://github.com/Tadxss/delft',
     isFeatured: true,
   },
