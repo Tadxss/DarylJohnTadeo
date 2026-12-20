@@ -62,7 +62,8 @@ export const sideProjects = [
   },
   {
     title: 'CodeDiff',
-    description: 'Line and word-level text/code diff checker with merge and file upload, 100% client-side.',
+    description:
+      'Line and word-level text/code diff checker with merge and file upload, 100% client-side.',
     demoLink: 'https://codedifference.netlify.app/',
     codeLink: 'https://github.com/Tadxss/CodeDiff',
   },

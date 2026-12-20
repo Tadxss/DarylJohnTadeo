@@ -5,6 +5,7 @@ export const experiences = [
     period: 'Jan 2025 - Present',
     type: 'Remote',
     highlights: [
+      "Lead engineering across Instamo's mortgage-tech product line, including FastSubmit, which completes UK mortgage applications directly inside lender portals from CRM Fact Find PDFs.",
       'Provide end-to-end technical leadership for a team of 5 developers, facilitating scrums, sprint planning, and code reviews to drive consistent execution and mentorship.',
       'Direct frontend and backend development using React, Next.js, Node.js, and AWS Lambda, ensuring cohesive delivery across the stack.',
       'Architected a noVNC streaming setup on AWS EC2 integrated with Playwright to automate and remotely control browser-based workflows.',

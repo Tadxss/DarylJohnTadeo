@@ -114,11 +114,7 @@ export default function Sidebar() {
           <div className="font-heading text-xl font-semibold tracking-tight text-bone">
             Daryl<span className="text-signal">.</span>
           </div>
-          <button
-            onClick={() => setIsOpen(true)}
-            aria-label="Open menu"
-            className="text-bone"
-          >
+          <button onClick={() => setIsOpen(true)} aria-label="Open menu" className="text-bone">
             <Menu size={22} />
           </button>
         </div>

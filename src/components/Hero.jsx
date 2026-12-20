@@ -41,13 +41,13 @@ export default function Hero() {
               variants={item}
               className="text-lg md:text-xl text-muted mb-6 leading-relaxed pl-5"
             >
-              Full Stack & AI-Assisted Engineering · 4+ years remote | React, Next.js, Node.js, AWS
+              Full Stack & AI-Assisted Engineering · 5+ years remote | React, Next.js, Node.js, AWS
             </Motion.h2>
             <Motion.p
               variants={item}
               className="text-base md:text-lg text-muted/90 max-w-2xl leading-relaxed pl-5"
             >
-              4+ years owning architecture decisions, code reviews, CI/CD, and production
+              5+ years owning architecture decisions, code reviews, CI/CD, and production
               infrastructure across four remote engineering teams — not just writing code, but
               making sure the right code ships. I build daily with Claude Code and Cursor as core
               tools, using AI-assisted workflows to move from idea to production faster without

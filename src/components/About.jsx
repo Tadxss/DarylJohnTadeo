@@ -18,7 +18,7 @@ export default function About() {
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <div>
             <p className="text-lg text-bone/85 mb-6 leading-relaxed">
-              I'm a Full Stack Software Engineer with 4+ years of remote experience directing
+              I'm a Full Stack Software Engineer with 5+ years of remote experience directing
               frontend, backend, and infrastructure decisions for distributed teams.
             </p>
             <p className="text-lg text-bone/85 mb-6 leading-relaxed">
@@ -32,7 +32,7 @@ export default function About() {
             </p>
             <div className="grid grid-cols-2 gap-8 border-t border-inkborder pt-8">
               <div>
-                <div className="font-heading text-4xl font-semibold text-bone mb-1">4+</div>
+                <div className="font-heading text-4xl font-semibold text-bone mb-1">5+</div>
                 <div className="text-muted text-sm">Years Experience</div>
               </div>
               <div>

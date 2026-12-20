@@ -3,9 +3,9 @@ export default function StructuredData() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Daryl John Tadeo',
-    jobTitle: 'Full Stack Developer',
+    jobTitle: 'Lead Software Engineer',
     description:
-      'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS',
+      'Lead Software Engineer and Full Stack Developer with 5+ years in React, Angular, Node.js, and AWS',
     url: typeof window !== 'undefined' ? window.location.href : 'https://daryljohntadeo.space/',
     sameAs: ['https://github.com/Tadxss', 'https://www.linkedin.com/in/daryljohntadeo/'],
     address: {
@@ -15,7 +15,7 @@ export default function StructuredData() {
       addressCountry: 'Philippines',
     },
     email: 'daryltadss.workemail@gmail.com',
-    telephone: '09955079004',
+    telephone: '+63 995 507 9004',
     knowsAbout: [
       'JavaScript',
       'TypeScript',

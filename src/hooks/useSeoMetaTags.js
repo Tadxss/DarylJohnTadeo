@@ -23,20 +23,24 @@ function setMetaByProperty(property, content) {
 
 export function useSeoMetaTags() {
   useEffect(() => {
-    document.title = 'Daryl John Tadeo - Full Stack Developer | React, Angular, Node.js, AWS';
+    document.title =
+      'Daryl John Tadeo - Lead Software Engineer & Full Stack Developer | React, Next.js, Node.js, AWS';
 
     setMetaByName(
       'description',
-      'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.'
+      'Lead Software Engineer and Full Stack Developer with 5+ years in React, Angular, Node.js, and AWS. Specializing in scalable web applications and cloud architecture. Based in Philippines.'
     );
     setMetaByName(
       'keywords',
-      'Full Stack Developer, React Developer, Angular Developer, Node.js, AWS, JavaScript, TypeScript, Philippines Developer, Remote Developer, Web Developer'
+      'Lead Software Engineer, Full Stack Developer, React Developer, Angular Developer, Node.js, AWS, JavaScript, TypeScript, Philippines Developer, Remote Developer, Web Developer'
     );
-    setMetaByProperty('og:title', 'Daryl John Tadeo - Full Stack Developer');
+    setMetaByProperty(
+      'og:title',
+      'Daryl John Tadeo - Lead Software Engineer & Full Stack Developer'
+    );
     setMetaByProperty(
       'og:description',
-      'Experienced Full Stack Developer with 4+ years in React, Angular, Node.js, and AWS. Available for remote opportunities.'
+      'Lead Software Engineer and Full Stack Developer with 5+ years in React, Angular, Node.js, and AWS. Available for remote opportunities.'
     );
   }, []);
 }
