@@ -15,7 +15,7 @@ export default function StructuredData() {
       addressCountry: 'Philippines',
     },
     email: 'daryltadss.workemail@gmail.com',
-    telephone: '+63 995 507 9004',
+    telephone: '+63 993 010 5882',
     knowsAbout: [
       'JavaScript',
       'TypeScript',

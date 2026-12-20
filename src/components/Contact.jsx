@@ -142,13 +142,13 @@ export default function Contact() {
                   </div>
                 </a>
                 <a
-                  href="tel:+639955079004"
+                  href="tel:+639930105882"
                   className="flex items-center gap-4 border border-inkborder px-6 py-4 hover:border-signal/50 transition-colors duration-200 group"
                 >
                   <Phone size={20} className="text-signal flex-shrink-0" />
                   <div className="text-left">
                     <p className="text-xs text-muted mb-0.5">Phone</p>
-                    <p className="text-bone text-sm">+63 995 507 9004</p>
+                    <p className="text-bone text-sm">+63 993 010 5882</p>
                   </div>
                 </a>
                 <a
